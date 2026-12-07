@@ -751,6 +751,54 @@
       :root.night .reset-btn { border-color: #ff7a6b; color: #ff9a8d; }
       :root.night .reset-confirm { border-color: #ff7a6b; }
       :root.night .reset-do { background: #c0392b; color: #fff; }
+
+      /* ===== 設定の再編: 目次「やりたいことから さがす」と目的別のまとまり ===== */
+      .adult-toc-card { border-color: var(--accent); }
+      .toc-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .toc-btn {
+        flex: 1 1 150px; min-height: 52px; padding: 10px 14px; border-radius: 14px;
+        border: 2px solid var(--line); background: var(--bg); color: var(--ink);
+        font-weight: 800; font-size: 15px; box-shadow: var(--shadow); text-align: left;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .toc-btn:active { transform: scale(0.98); }
+      .toc-btn .toc-arrow { margin-left: auto; color: var(--accent-text); font-size: 18px; flex: none; }
+      .adult-group-head { max-width: 760px; margin: 26px auto 10px; padding: 0 4px; }
+      .adult-group-head:first-of-type { margin-top: 20px; }
+      .adult-group-title { font-size: 21px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 10px; }
+      .adult-group-title::before { content: ""; width: 10px; height: 26px; border-radius: 5px; background: var(--accent); flex: none; }
+      .adult-group-note { color: var(--sub); font-size: 13.5px; font-weight: 700; line-height: 1.6; margin: 6px 0 0 20px; }
+      /* ===== 設定の2階層化: 最初の画面のグループ一覧と、グループ画面の上部バー =====
+         最初の画面ではグループの行だけを並べ、設定カードは出さない。
+         グループ画面では、そのグループのカードだけを出す（表示・非表示は
+         showSettingsLayer() が切り替える）。 */
+      #adultGroupNav { max-width: 760px; margin: 14px auto 0; display: flex; flex-direction: column; gap: 8px; }
+      #adultGroupNav[hidden] { display: none; }
+      .group-nav-btn {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        min-height: 64px; padding: 10px 16px; border-radius: 16px;
+        border: 2px solid var(--line); background: var(--card); color: var(--ink);
+        box-shadow: var(--shadow); text-align: left;
+      }
+      .group-nav-btn:active { transform: scale(0.98); }
+      .group-nav-btn .gn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .group-nav-btn .gn-title { font-weight: 800; font-size: 17px; line-height: 1.3; }
+      .group-nav-btn .gn-note { font-weight: 700; font-size: 13px; line-height: 1.45; color: var(--sub); }
+      .group-nav-btn .chev { font-size: 24px; line-height: 1; flex: none; color: var(--accent-text); }
+      #adultGroupBar {
+        max-width: 760px; margin: 0 auto 12px;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      #adultGroupBar[hidden] { display: none; }
+      #adultGroupBar h2 { font-size: 20px; margin: 0; font-weight: 800; }
+      .adult-card { scroll-margin-top: 84px; }
+      #set-nzsp { scroll-margin-top: 84px; }
+      .set-flash { animation: setFlash 1.8s ease; }
+      @keyframes setFlash {
+        0%, 55% { box-shadow: 0 0 0 5px var(--accent), var(--shadow); }
+        100% { box-shadow: var(--shadow); }
+      }
+      @media (prefers-reduced-motion: reduce) { .set-flash { animation: none; outline: 4px solid var(--accent); outline-offset: 2px; } }
       /* ===== 大人用設定のサブページ（機能のオン・オフ／うちの子の言葉） ===== */
       .adult-nav-btn {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1871,7 +1919,7 @@
         <h1 data-i18n="btnSettings">⚙️ 設定</h1>
         <button id="adultClose" type="button" data-i18n="close">✕ 閉じる</button>
       </div>
-      <div class="lang-bar">
+      <div class="lang-bar" id="langBar">
         <label for="uiLangSel" data-i18n="langLabel">表示言語 / Language</label>
         <select id="uiLangSel" aria-label="Language">
           <option value="ja">日本語</option>
@@ -1893,11 +1941,43 @@
         <a id="catalogPdfBtn" class="catalog-pdf-btn" href="https://kagoya.github.io/goigoi/docs/goigoi-game-catalog.pdf" target="_blank" rel="noopener"><span data-i18n="pdfBtn">📄 説明のPDFを開く</span></a>
         <p class="adult-note" style="margin:8px 0 0;" data-i18n="pdfNote">説明をまとめたPDF（カタログ）を、新しいタブで開きます。選んでいる言語のPDFが開くので、読んだり印刷したりできます。</p>
       </div>
+      <div id="adultGroupBar" hidden>
+        <button id="backFromGroup" class="adult-back-btn" type="button" data-i18n="backToList">← 一覧に戻る</button>
+        <h2 id="adultGroupBarTitle"></h2>
+      </div>
       <div id="adultMainView">
       <p class="adult-intro" data-i18n="intro">設定と遊んだ記録は、このブラウザの中に自動で保存されます。ページを閉じても消えず、次に開いたときも続きから遊べます。</p>
       <p id="saveWarn" data-i18n="saveWarn" hidden>⚠️ 記録を保存できませんでした。ブラウザの空き容量が足りない可能性があります。写真を登録した言葉を減らすか、不要な記録をリセットしてからお試しください。</p>
       <p id="saveBlocked" data-i18n="saveBlocked" hidden>⚠️ この表示環境では、ブラウザへの記録の保存が使えません（アプリ内ブラウザの制限など）。そのまま遊べますが、ページを閉じると記録は残りません。通常のブラウザで開くと保存できる場合があります。</p>
-      <div class="adult-card">
+            <div class="adult-card adult-toc-card" id="set-toc">
+        <h2 data-i18n="tocTitle">やりたいことから さがす</h2>
+        <p class="adult-note" data-i18n="tocNote">したいことをタップすると、その設定がある場所まで移動します。設定は下のまとまりからも探せます。</p>
+        <div class="toc-grid" role="group" aria-label="やりたいことから さがす">
+          <button type="button" class="toc-btn" data-target="set-nzsp"><span data-i18n="tocName">名前を練習させたい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-age"><span data-i18n="tocVocab">言葉の量を調整したい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-nzrec"><span data-i18n="tocTrace">書けた文字を確認したい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-report"><span data-i18n="tocReport">子どもの様子を知りたい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-night"><span data-i18n="tocNight">夜に目に優しくしたい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-excl"><span data-i18n="tocHide">特定の言葉を出したくない</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-backup"><span data-i18n="tocBackup">記録を残したい・別の端末に移したい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-feat"><span data-i18n="tocFeat">遊びを選びたい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-custom"><span data-i18n="tocCustom">家族やペットの名前を入れたい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="toc-btn" data-target="set-sm"><span data-i18n="tocSound">音を消したい・動きを止めたい</span><span class="toc-arrow" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <div id="adultGroupNav" role="group" aria-label="設定のグループ">
+        <button type="button" class="group-nav-btn" data-group="words"><span class="gn-main"><span class="gn-title" data-i18n="grpWords">ことばの広さ</span><span class="gn-note" data-i18n="grpWordsNote">出てくる言葉の量と、文字の見せ方です。</span></span><span class="chev" aria-hidden="true">›</span></button>
+        <button type="button" class="group-nav-btn" data-group="play"><span class="gn-main"><span class="gn-title" data-i18n="grpPlay">あそびの選び方</span><span class="gn-note" data-i18n="grpPlayNote">使う遊びと、なぞりがきの判定、おしまいの合図です。</span></span><span class="chev" aria-hidden="true">›</span></button>
+        <button type="button" class="group-nav-btn" data-group="sound"><span class="gn-main"><span class="gn-title" data-i18n="grpSound">音と読み上げ</span><span class="gn-note" data-i18n="grpSoundNote">声の速さと声の種類です。</span></span><span class="chev" aria-hidden="true">›</span></button>
+        <button type="button" class="group-nav-btn" data-group="screen"><span class="gn-main"><span class="gn-title" data-i18n="grpScreen">画面と見やすさ</span><span class="gn-note" data-i18n="grpScreenNote">画面の明るさと、効果音・動きを減らす設定です。</span></span><span class="chev" aria-hidden="true">›</span></button>
+        <button type="button" class="group-nav-btn" data-group="record"><span class="gn-main"><span class="gn-title" data-i18n="grpRecord">子どもの記録と管理</span><span class="gn-note" data-i18n="grpRecordNote">プロフィールと、書けた文字・遊んだ記録です。</span></span><span class="chev" aria-hidden="true">›</span></button>
+        <button type="button" class="group-nav-btn" data-group="data"><span class="gn-main"><span class="gn-title" data-i18n="grpData">データと管理</span><span class="gn-note" data-i18n="grpDataNote">出さない言葉、絵の差し替え、保存とリセットです。</span></span><span class="chev" aria-hidden="true">›</span></button>
+      </div>
+      <div class="adult-group-head" id="grp-words">
+        <h2 class="adult-group-title" data-i18n="grpWords">ことばの広さ</h2>
+        <p class="adult-group-note" data-i18n="grpWordsNote">出てくる言葉の量と、文字の見せ方です。</p>
+      </div>
+      <div class="adult-card" id="set-age" tabindex="-1">
         <h2 data-i18n="ageTitle">まとめて選ぶ（年齢の目安）</h2>
         <p class="adult-note" data-i18n="ageNote1">プリセットは、語彙数と文字（ひらがな／漢字・カタカナ）を一度に選ぶ近道です。押したあとは、下の語彙数と文字の設定で個別に変えられます。大人の学習者の方は、年齢ではなく、言葉の量の目安として選んでください。</p>
         <div class="vocab-opts" role="group" aria-label="年齢の目安">
@@ -1908,7 +1988,7 @@
         <p class="adult-note" data-i18n="ageNote2">中身の目安：3〜4歳ごろ＝身の回りの、よく使う言葉だけ／4〜6歳ごろ＝日常の言葉ひととおり／6歳ごろ〜小学生＝幅広い言葉、読み書きに慣れてきた人向け。</p>
         <p class="adult-note" data-i18n="ageNote3">発達や学習の進み方には個人差が大きいので、年齢はあくまで目安です。お子さまの様子や、ご自身の学習の進みに合わせて選んでください。</p>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-vocab" tabindex="-1">
         <h2 data-i18n="vocabTitle">遊びに出てくる言葉の数（語彙数）</h2>
         <p class="adult-note" data-i18n="vocabNote">これは、遊びに出てくる「言葉のプールの大きさ」です。学習者が知っている語数のことではありません。上のプリセットで選ばれるのも、この語彙数です。少ない数を選ぶと、身の回りでよく使う言葉が中心になります。数を増やすと、珍しい言葉も出てくるようになります。言葉が消えるわけではないので、「全部」に戻せばいつでも元に戻せます。変更はすぐに画面に反映されます。</p>
         <div class="vocab-opts" role="group" aria-label="言葉の数">
@@ -1923,7 +2003,7 @@
         <p id="adultScopeNow" class="adult-now"></p>
         <p class="adult-note" data-i18n="vocabNote2">この設定は、カードに出る言葉だけでなく、ずかん、ぼうけんマップ、おだい、聞き取りクイズ、「今日の言葉」にも共通して適用されます。</p>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-text" tabindex="-1">
         <h2 data-i18n="textTitle">文字の表示</h2>
         <p class="adult-note" data-i18n="textNote">カードに表示する文字を選べます。「ひらがなだけ」は、すべての言葉をひらがなで表示します。「漢字・カタカナあり」は、漢字やカタカナで書く言葉はそのまま表示します。変更はすぐに画面に反映されます。</p>
         <div class="seg" role="group" aria-label="文字の切り替え">
@@ -1941,7 +2021,23 @@
           <button id="catLabelOn" type="button" aria-pressed="false" data-i18n="catLabelOn">分野名 オン</button>
         </div>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-custom" tabindex="-1">
+        <h2 data-i18n="customTitle">うちの子の言葉</h2>
+        <p class="adult-note" data-i18n="customNote">家族やペットの名前、好きなおもちゃなど、身近な言葉の登録と削除は、専用ページで行います。登録した言葉は、一番よく使う言葉（★8つ）として扱われ、言葉の数を絞っても常に出てきます。</p>
+        <button id="openCustomPage" class="adult-nav-btn" type="button"><span data-i18n="openCustom">うちの子の言葉を設定する</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="customSummary" class="adult-note adult-nav-summary"></p>
+      </div>
+      <div class="adult-group-head" id="grp-play">
+        <h2 class="adult-group-title" data-i18n="grpPlay">あそびの選び方</h2>
+        <p class="adult-group-note" data-i18n="grpPlayNote">使う遊びと、なぞりがきの判定、おしまいの合図です。</p>
+      </div>
+      <div class="adult-card" id="set-feat" tabindex="-1">
+        <h2 data-i18n="featTitle">機能のオン・オフ</h2>
+        <p class="adult-note" data-i18n="featNote">おだい、クイズ、まねっこなどの機能を、1つずつ使う・使わないで切り替えられます。設定は専用ページで行います。</p>
+        <button id="openFeaturePage" class="adult-nav-btn" type="button"><span data-i18n="openFeature">機能のオン・オフを設定する</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="featureSummary" class="adult-note adult-nav-summary"></p>
+      </div>
+      <div class="adult-card" id="set-nz" tabindex="-1">
         <h2 data-i18n="nzTitle">なぞりがきの判定</h2>
         <p class="adult-note" data-i18n="nzNote">「なぞりがき」で、なぞった線をどこまで細かく見るかを選べます。オンにした項目だけを判定します。合わなかった線は失敗にはせず、項目に合った案内を出して、その線だけ書き直せるようにします（ほかの線や、完成したときのほめ方は変わりません）。オフにした項目は一切判定しません。設定は保存され、バックアップにも含まれます。</p>
         <div class="vocab-opts" role="group" aria-label="なぞりがきの判定レベル">
@@ -1954,13 +2050,21 @@
         <p class="adult-note" data-i18n="nzNote2">レベル1＝画数だけ／レベル2＝画数＋書き順／レベル3＝画数＋書き順＋向き／レベル4＝画数＋書き順＋向き＋形／レベル5＝全部（正確な形も）。初めはレベル4になっています。レベルを選んだあとも、下の項目は1つずつ変えられます（その場合はレベル表示は消えます）。</p>
         <div id="nazoriJudgeList"></div>
       </div>
-      <div class="adult-card">
-        <h2 data-i18n="nzRecTitle">かけた もじの きろく</h2>
-        <p class="adult-note" data-i18n="nzRecCardNote">なぞりがきで書き終えた文字を、プロフィールごとに記録しています。どの文字が書けるようになったかを、五十音表の形で確認できます。見本なしで書けた文字は金色で区別します。</p>
-        <button id="openNazoriPage" class="adult-nav-btn" type="button"><span data-i18n="openNazori">かけた もじの きろくを見る</span><span class="chev" aria-hidden="true">›</span></button>
-        <p id="nazoriSummary" class="adult-note adult-nav-summary"></p>
+      <div class="adult-card" id="set-timer" tabindex="-1">
+        <h2 data-i18n="timerTitle">おしまいの合図タイマー</h2>
+        <p class="adult-note" data-i18n="timerNote">ページを開いてから選んだ時間がたつと、「おしまいの時間だよ」という合図を1回だけ出します。合図だけで、遊びが強制的に終わることはありません。そのまま続けることもできます。</p>
+        <div class="seg" role="group" aria-label="おしまいの合図タイマー">
+          <button type="button" class="timer-opt on" data-t="0" data-i18n="tNone">なし</button>
+          <button type="button" class="timer-opt" data-t="10" data-i18n="t10">10分</button>
+          <button type="button" class="timer-opt" data-t="15" data-i18n="t15">15分</button>
+          <button type="button" class="timer-opt" data-t="20" data-i18n="t20">20分</button>
+        </div>
       </div>
-      <div class="adult-card">
+      <div class="adult-group-head" id="grp-sound">
+        <h2 class="adult-group-title" data-i18n="grpSound">音と読み上げ</h2>
+        <p class="adult-group-note" data-i18n="grpSoundNote">声の速さと声の種類です。</p>
+      </div>
+      <div class="adult-card" id="set-rate" tabindex="-1">
         <h2 data-i18n="rateTitle">読み上げの速さ</h2>
         <p class="adult-note" data-i18n="rateNote">声の読み上げの速さを選べます。カードの言葉、文、まねっこのお手本、おやすみ前の振り返り再生のすべてに反映されます。</p>
         <div class="seg" role="group" aria-label="読み上げの速さ">
@@ -1969,12 +2073,26 @@
           <button id="rateFast" type="button" data-i18n="rateFast">速い</button>
         </div>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-voice" tabindex="-1">
         <h2 data-i18n="voiceTitle">読み上げの声</h2>
         <p class="adult-note" data-i18n="voiceNote">この端末で使える日本語の声の中から、読み上げの声を選べます。選んだ声は、言葉・文・お話などすべての読み上げに、読み上げの速さと合わせて反映され、保存されます。声の種類は端末によって異なります。</p>
         <div id="voiceBox"></div>
       </div>
-      <div class="adult-card">
+      <div class="adult-group-head" id="grp-screen">
+        <h2 class="adult-group-title" data-i18n="grpScreen">画面と見やすさ</h2>
+        <p class="adult-group-note" data-i18n="grpScreenNote">画面の明るさと、効果音・動きを減らす設定です。</p>
+      </div>
+      <div class="adult-card" id="set-night" tabindex="-1">
+        <h2 data-i18n="nightTitle">画面の明るさ（ナイトモード）</h2>
+        <p class="adult-note" data-i18n="nightNote">背景やカードなどの色の明るさを選べます。色は端末やブラウザのダークモード設定ではなく、この設定だけで決まるので、パソコンでもスマートフォンでも同じ見え方になります。「時間で自動」は、夕方18:00から翌朝6:00までが「夜（暗い表示）」、それ以外の時間帯は「昼（明るい表示）」になり、ページを開いたまま境界の時刻を過ぎても自動で切り替わります。設定は保存され、バックアップにも含まれます。</p>
+        <div class="seg" role="group" aria-label="ナイトモード">
+          <button id="nightDay" type="button" aria-pressed="false" data-i18n="nightDay">☀️ 昼</button>
+          <button id="nightNight" type="button" aria-pressed="false" data-i18n="nightNight">🌙 夜</button>
+          <button id="nightAuto" class="on" type="button" aria-pressed="true" data-i18n="nightAuto">🕐 時間で自動</button>
+        </div>
+        <p id="nightNow" class="adult-now" style="margin:12px 0 0;"></p>
+      </div>
+      <div class="adult-card" id="set-sm" tabindex="-1">
         <h2 data-i18n="smTitle">音と動き</h2>
         <p class="adult-note" data-i18n="smNote">効果音は、カードをタップしたときや、お祝いのとき、正解したときに出る短い音です。読み上げの声とは別に、効果音だけを消せます。「動きを減らす」をオンにすると、紙吹雪やカードが飛び出すアニメーションなどの動きが止まります。お祝いの表示そのものは、絵と文字の静止した形でそのまま出ます。初めて開いたときの「動きを減らす」は、端末の「視差効果を減らす／動きを減らす」設定に合わせてあります。どちらの設定も保存され、バックアップにも含まれます。</p>
         <p class="report-h" data-i18n="sfxH">効果音</p>
@@ -1988,44 +2106,16 @@
           <button id="motionOn" type="button" aria-pressed="false" data-i18n="motionOn">動きを減らす オン</button>
         </div>
       </div>
-      <div class="adult-card">
-        <h2 data-i18n="nightTitle">画面の明るさ（ナイトモード）</h2>
-        <p class="adult-note" data-i18n="nightNote">背景やカードなどの色の明るさを選べます。色は端末やブラウザのダークモード設定ではなく、この設定だけで決まるので、パソコンでもスマートフォンでも同じ見え方になります。「時間で自動」は、夕方18:00から翌朝6:00までが「夜（暗い表示）」、それ以外の時間帯は「昼（明るい表示）」になり、ページを開いたまま境界の時刻を過ぎても自動で切り替わります。設定は保存され、バックアップにも含まれます。</p>
-        <div class="seg" role="group" aria-label="ナイトモード">
-          <button id="nightDay" type="button" aria-pressed="false" data-i18n="nightDay">☀️ 昼</button>
-          <button id="nightNight" type="button" aria-pressed="false" data-i18n="nightNight">🌙 夜</button>
-          <button id="nightAuto" class="on" type="button" aria-pressed="true" data-i18n="nightAuto">🕐 時間で自動</button>
-        </div>
-        <p id="nightNow" class="adult-now" style="margin:12px 0 0;"></p>
+      <div class="adult-group-head" id="grp-record">
+        <h2 class="adult-group-title" data-i18n="grpRecord">子どもの記録と管理</h2>
+        <p class="adult-group-note" data-i18n="grpRecordNote">プロフィールと、書けた文字・遊んだ記録です。</p>
       </div>
-      <div class="adult-card">
-        <h2 data-i18n="timerTitle">おしまいの合図タイマー</h2>
-        <p class="adult-note" data-i18n="timerNote">ページを開いてから選んだ時間がたつと、「おしまいの時間だよ」という合図を1回だけ出します。合図だけで、遊びが強制的に終わることはありません。そのまま続けることもできます。</p>
-        <div class="seg" role="group" aria-label="おしまいの合図タイマー">
-          <button type="button" class="timer-opt on" data-t="0" data-i18n="tNone">なし</button>
-          <button type="button" class="timer-opt" data-t="10" data-i18n="t10">10分</button>
-          <button type="button" class="timer-opt" data-t="15" data-i18n="t15">15分</button>
-          <button type="button" class="timer-opt" data-t="20" data-i18n="t20">20分</button>
-        </div>
-      </div>
-      <div class="adult-card">
-        <h2 data-i18n="featTitle">機能のオン・オフ</h2>
-        <p class="adult-note" data-i18n="featNote">おだい、クイズ、まねっこなどの機能を、1つずつ使う・使わないで切り替えられます。設定は専用ページで行います。</p>
-        <button id="openFeaturePage" class="adult-nav-btn" type="button"><span data-i18n="openFeature">機能のオン・オフを設定する</span><span class="chev" aria-hidden="true">›</span></button>
-        <p id="featureSummary" class="adult-note adult-nav-summary"></p>
-      </div>
-      <div class="adult-card">
-        <h2 data-i18n="exclTitle">出さない言葉・分野</h2>
-        <p class="adult-note" data-i18n="exclNote">怖いものや苦手なものなど、学習者に出したくない分野や言葉を、専用ページで選んで非表示にできます。除外した言葉は盤面・おだい・クイズ・今日の言葉に出なくなり、集める対象の数からも外れます。集めた記録自体は消えず、戻せばまた数え直します。</p>
-        <button id="openExcludePage" class="adult-nav-btn" type="button"><span data-i18n="openExclude">出さない言葉・分野を設定する</span><span class="chev" aria-hidden="true">›</span></button>
-        <p id="excludeSummary" class="adult-note adult-nav-summary"></p>
-      </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-prof" tabindex="-1">
         <h2 data-i18n="profTitle">子どものプロフィール</h2>
         <p class="adult-note" data-i18n="profNote">子どもを最大3人まで登録でき、集めた言葉・お気に入り・シール・スタンプ・ミッションの進み具合などの記録を、子どもごとに分けて保存します。切り替えはこの画面からだけ行えます。言葉の数・文字の表示などの設定は全員共通です。名前は空欄でも使えます。ご自身が学習者の場合は、プロフィールは1つのままでかまいません。</p>
         <div id="profileList"></div>
         <button id="profileAddBtn" class="adult-btn" type="button" data-i18n="profAdd">＋ 子どもを追加する</button>
-        <p class="report-h" data-i18n="nzSpTitle">なぞりがきの「とくべつ」練習の登録</p>
+        <p class="report-h" id="set-nzsp" tabindex="-1" data-i18n="nzSpTitle">なぞりがきの「とくべつ」練習の登録</p>
         <p class="adult-note" data-i18n="nzSpNote">今選んでいるプロフィールの子が、なぞりがきで重点的に練習する文字列を登録できます。「なまえ」と「すきな ことば」を各1つまで、かな文字（ひらがな・カタカナ・数字）で入力してください。登録すると、なぞりがきの画面に「⭐ とくべつ」が出て、その文字列の文字だけを順番に練習できます。なぞりがきで書けない文字（漢字など）が混ざっていた場合は、その文字を除いて登録し、除いた文字をお知らせします。小さい文字（ゃ・ゅ・ょ・っ など）も書けないため除かれます。カタカナは、文字の設定が「ひらがなだけ」のときでも、とくべつ練習では練習できます。空欄にして登録すると、登録が消えて「⭐ とくべつ」は出なくなります。登録はプロフィールごとに保存され、バックアップにも含まれます。</p>
         <p id="nzSpProfileLine" class="adult-now"></p>
         <div class="custom-form">
@@ -2037,31 +2127,41 @@
           <p id="nzSpMsg" class="custom-msg" aria-live="polite"></p>
         </div>
       </div>
-      <div class="adult-card">
-        <h2 data-i18n="customTitle">うちの子の言葉</h2>
-        <p class="adult-note" data-i18n="customNote">家族やペットの名前、好きなおもちゃなど、身近な言葉の登録と削除は、専用ページで行います。登録した言葉は、一番よく使う言葉（★8つ）として扱われ、言葉の数を絞っても常に出てきます。</p>
-        <button id="openCustomPage" class="adult-nav-btn" type="button"><span data-i18n="openCustom">うちの子の言葉を設定する</span><span class="chev" aria-hidden="true">›</span></button>
-        <p id="customSummary" class="adult-note adult-nav-summary"></p>
+      <div class="adult-card" id="set-nzrec" tabindex="-1">
+        <h2 data-i18n="nzRecTitle">かけた もじの きろく</h2>
+        <p class="adult-note" data-i18n="nzRecCardNote">なぞりがきで書き終えた文字を、プロフィールごとに記録しています。どの文字が書けるようになったかを、五十音表の形で確認できます。見本なしで書けた文字は金色で区別します。</p>
+        <button id="openNazoriPage" class="adult-nav-btn" type="button"><span data-i18n="openNazori">かけた もじの きろくを見る</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="nazoriSummary" class="adult-note adult-nav-summary"></p>
       </div>
-      <div class="adult-card">
-        <h2 data-i18n="photoTitle">言葉の絵を変える</h2>
-        <p class="adult-note" data-i18n="photoNote">ゲームに収録されている言葉の絵（絵文字）を、写真などに差し替えられます。言葉を検索して選び、写真をアップすると、自動で小さく軽くしてこのブラウザ内に保存します。差し替えた写真は、盤面・ずかん・各遊びなど、その言葉の絵が出る場所すべてに表示されます。バックアップにも含まれます。言葉ごとに元の絵文字へ戻すことも、全部まとめて戻すこともできます。「うちの子の言葉」の写真とは別の仕組みです。</p>
-        <button id="openPhotoPage" class="adult-nav-btn" type="button"><span data-i18n="photoTitle">言葉の絵を変える</span><span class="chev" aria-hidden="true">›</span></button>
-        <p id="photoSummary" class="adult-note adult-nav-summary"></p>
-      </div>
-      <div class="adult-card">
-        <h2 data-i18n="manageTitle">集めた言葉の管理</h2>
-        <p class="adult-note" data-i18n="manageNote">間違えて集めてしまった言葉や、デモで大人が集めた言葉を、専用ページで1語ずつ消せます。消せるのはこの設定の中だけです。消すと、その言葉の集めた記録・あそんだ回数・お気に入り・シールが消え、ずかんやおはなばたけの数も減ります。もらったスタンプは残ります。</p>
-        <button id="openManagePage" class="adult-nav-btn" type="button"><span data-i18n="openManage">集めた言葉を管理する</span><span class="chev" aria-hidden="true">›</span></button>
-        <p id="manageSummary" class="adult-note adult-nav-summary"></p>
-      </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-report" tabindex="-1">
         <h2 data-i18n="reportTitle">保護者レポート</h2>
         <p class="adult-note" data-i18n="reportNote">このブラウザに保存されている記録から集計しています。</p>
         <div class="backup-row"><button id="reportPrintBtn" class="adult-btn" type="button" data-i18n="reportPrint">🖨️ レポートを印刷</button><button id="albumBtn" class="adult-btn" type="button" data-i18n="albumOpen">きろくを開く</button></div>
         <div id="reportBody"></div>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-manage" tabindex="-1">
+        <h2 data-i18n="manageTitle">集めた言葉の管理</h2>
+        <p class="adult-note" data-i18n="manageNote">間違えて集めてしまった言葉や、デモで大人が集めた言葉を、専用ページで1語ずつ消せます。消せるのはこの設定の中だけです。消すと、その言葉の集めた記録・あそんだ回数・お気に入り・シールが消え、ずかんやおはなばたけの数も減ります。もらったスタンプは残ります。</p>
+        <button id="openManagePage" class="adult-nav-btn" type="button"><span data-i18n="openManage">集めた言葉を管理する</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="manageSummary" class="adult-note adult-nav-summary"></p>
+      </div>
+      <div class="adult-group-head" id="grp-data">
+        <h2 class="adult-group-title" data-i18n="grpData">データと管理</h2>
+        <p class="adult-group-note" data-i18n="grpDataNote">出さない言葉、絵の差し替え、保存とリセットです。</p>
+      </div>
+      <div class="adult-card" id="set-excl" tabindex="-1">
+        <h2 data-i18n="exclTitle">出さない言葉・分野</h2>
+        <p class="adult-note" data-i18n="exclNote">怖いものや苦手なものなど、学習者に出したくない分野や言葉を、専用ページで選んで非表示にできます。除外した言葉は盤面・おだい・クイズ・今日の言葉に出なくなり、集める対象の数からも外れます。集めた記録自体は消えず、戻せばまた数え直します。</p>
+        <button id="openExcludePage" class="adult-nav-btn" type="button"><span data-i18n="openExclude">出さない言葉・分野を設定する</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="excludeSummary" class="adult-note adult-nav-summary"></p>
+      </div>
+      <div class="adult-card" id="set-photo" tabindex="-1">
+        <h2 data-i18n="photoTitle">言葉の絵を変える</h2>
+        <p class="adult-note" data-i18n="photoNote">ゲームに収録されている言葉の絵（絵文字）を、写真などに差し替えられます。言葉を検索して選び、写真をアップすると、自動で小さく軽くしてこのブラウザ内に保存します。差し替えた写真は、盤面・ずかん・各遊びなど、その言葉の絵が出る場所すべてに表示されます。バックアップにも含まれます。言葉ごとに元の絵文字へ戻すことも、全部まとめて戻すこともできます。「うちの子の言葉」の写真とは別の仕組みです。</p>
+        <button id="openPhotoPage" class="adult-nav-btn" type="button"><span data-i18n="photoTitle">言葉の絵を変える</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="photoSummary" class="adult-note adult-nav-summary"></p>
+      </div>
+      <div class="adult-card" id="set-backup" tabindex="-1">
         <h2 data-i18n="backupTitle">記録のバックアップ</h2>
         <p class="adult-note" data-i18n="backupNote">保存データ一式（全員のプロフィールの記録、共通設定、うちの子の言葉とその写真、言葉の絵に差し替えた写真を含む）をファイルに書き出せます。機種変更やブラウザのデータ消去に備えて保存しておくと、ファイルを選んで読み込むことで元に戻せます。読み込むと、今の保存データはファイルの内容に置き換わります。</p>
         <div class="backup-row">
@@ -2078,7 +2178,7 @@
           </div>
         </div>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-reset" tabindex="-1">
         <h2 data-i18n="resetTitle">記録と設定のリセット</h2>
         <p class="adult-note" data-i18n="resetNote">今のプロフィールの記録（集めた言葉、お気に入りやシール、スタンプなど）と、言葉の数・文字の表示などの共通設定を、最初の状態に戻します。他のプロフィールの記録と、登録した「うちの子の言葉」は残ります。戻した記録は元に戻せません（心配なときは先にバックアップを書き出してください）。</p>
         <button id="resetBtn" class="reset-btn" type="button" data-i18n="resetBtn">記録と設定をリセット</button>
@@ -2090,13 +2190,13 @@
           </div>
         </div>
       </div>
-      <div class="adult-card">
+      <div class="adult-card" id="set-about" tabindex="-1">
         <h2 data-i18n="aboutTitle">このゲームについて</h2>
         <p class="adult-note" data-i18n="about1">「ごいごいゲーム」は、子どもから大人まで、日本語の言葉に触れて、楽しみながら語彙を増やすためのゲームです。</p>
         <p class="adult-note" data-i18n="about2">言葉のカードをタップすると、その言葉が声で読み上げられ、関係のある言葉が周りに並びます。気になる言葉を次々とたどっていくうちに、知っている言葉が少しずつ増えていきます。</p>
         <p class="adult-note" data-i18n="about3">クイズで別の答えを選んでも失敗にはせず、正解を一緒に確認して褒める作りです。競争もありません。言葉を見つけてずかんに集める楽しさの中で、自分のペースで遊べます。出てくる言葉は、日常生活でよく使うものを中心に出るよう調整しています。上の設定で、言葉の数や文字の表示を、使う人に合わせて変えられます。</p>
         <p class="credit-line" data-i18n="creditAuthor">作者： @kagoya</p>
-        <p class="credit-line">バージョン 3.9</p>
+        <p class="credit-line">バージョン 4.0</p>
         <p class="credit-line" data-i18n="creditKanji">書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）</p>
         <p class="credit-line" data-i18n="creditSfx">効果音（おととことば）：CC0の録音素材（Freesound等）</p>
         <p class="adult-note"><span data-i18n="licensePre">このゲームは、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）で公開しています。作者名を表示すれば、複製や再配布、改変もできます。ライセンスの内容は</span><a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener" data-i18n="licenseLink">クリエイティブ・コモンズのページ</a><span data-i18n="licensePost">で確認できます。</span></p>
@@ -2261,6 +2361,40 @@
         </div>
       </div>
     </div>
+
+    <script>
+      /* ===== 設定の目次「やりたいことから さがす」: タップで該当の設定がある
+         グループの画面へ直接進み、その設定を一瞬ハイライトする（2階層方式）。
+         グループ画面への切り替え本体は本体スクリプトの __openSettingGroup が担う。
+         万一そちらが無い場合だけ、従来どおり同じ画面内をスクロールする。 ===== */
+      (function () {
+        var TOC_GROUP = {
+          "set-nzsp": "record", "set-age": "words", "set-nzrec": "record",
+          "set-report": "record", "set-night": "screen", "set-excl": "data",
+          "set-backup": "data", "set-feat": "play", "set-custom": "words",
+          "set-sm": "screen"
+        };
+        function goToSetting(id) {
+          var group = TOC_GROUP[id];
+          if (group && typeof window.__openSettingGroup === "function") { window.__openSettingGroup(group, id); return; }
+          var el = document.getElementById(id);
+          if (!el) return;
+          var reduce = document.body.classList.contains("rm") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          var card = el.closest ? (el.closest(".adult-card") || el) : el;
+          card.classList.remove("set-flash");
+          void card.offsetWidth;
+          card.classList.add("set-flash");
+          window.setTimeout(function () { card.classList.remove("set-flash"); }, 1900);
+          if (el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+          document.querySelectorAll(".toc-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () { goToSetting(btn.getAttribute("data-target")); });
+          });
+        });
+      })();
+    </script>
 
     <div id="bedEl" hidden role="dialog" aria-label="おやすみ ふりかえり">
       <div id="bedHead">
@@ -2745,6 +2879,31 @@
     <script>
       var I18N = {
       ja: {
+        tocTitle: "やりたいことから さがす",
+        tocNote: "したいことをタップすると、その設定がある場所まで移動します。設定は下のまとまりからも探せます。",
+        backToList: "← 一覧に戻る",
+        tocName: "名前を練習させたい",
+        tocVocab: "言葉の量を調整したい",
+        tocTrace: "書けた文字を確認したい",
+        tocReport: "子どもの様子を知りたい",
+        tocNight: "夜に目に優しくしたい",
+        tocHide: "特定の言葉を出したくない",
+        tocBackup: "記録を残したい・別の端末に移したい",
+        tocFeat: "遊びを選びたい",
+        tocCustom: "家族やペットの名前を入れたい",
+        tocSound: "音を消したい・動きを止めたい",
+        grpWords: "ことばの広さ",
+        grpWordsNote: "出てくる言葉の量と、文字の見せ方です。",
+        grpPlay: "あそびの選び方",
+        grpPlayNote: "使う遊びと、なぞりがきの判定、おしまいの合図です。",
+        grpSound: "音と読み上げ",
+        grpSoundNote: "声の速さと声の種類です。",
+        grpScreen: "画面と見やすさ",
+        grpScreenNote: "画面の明るさと、効果音・動きを減らす設定です。",
+        grpRecord: "子どもの記録と管理",
+        grpRecordNote: "プロフィールと、書けた文字・遊んだ記録です。",
+        grpData: "データと管理",
+        grpDataNote: "出さない言葉、絵の差し替え、保存とリセットです。",
         pdfBtn: "📄 説明のPDFを開く", pdfNote: "説明をまとめたPDF（カタログ）を、新しいタブで開きます。選んでいる言語のPDFが開くので、読んだり印刷したりできます。",
         d_featSummary: "現在：{total}個の機能のうち {on}個がオンです。",
         d_customSummary: "現在：{n}語を登録中です。",
@@ -2885,6 +3044,30 @@
         d_backupLoaded: "読み込みました。ページを開き直してください。"
       },
       en: {
+        tocTitle: "Find settings by what you want to do",
+        tocNote: "Tap what you want to do to jump to that setting. You can also browse the groups below.",
+        tocName: "Practice writing a name",
+        tocVocab: "Adjust how many words appear",
+        tocTrace: "See which characters they can write",
+        tocReport: "See how my child is doing",
+        tocNight: "Make the screen gentler at night",
+        tocHide: "Hide specific words",
+        tocBackup: "Keep records / move to another device",
+        tocFeat: "Choose which games appear",
+        tocCustom: "Add family or pet names",
+        tocSound: "Turn off sounds or reduce motion",
+        grpWords: "Words and script",
+        grpWordsNote: "How many words appear, and how characters are shown.",
+        grpPlay: "Choosing games",
+        grpPlayNote: "Which games to use, how tracing is checked, and the ending timer.",
+        grpSound: "Sound and reading aloud",
+        grpSoundNote: "Reading speed and voice.",
+        grpScreen: "Screen and comfort",
+        grpScreenNote: "Brightness, sound effects, and reducing motion.",
+        grpRecord: "Children's records",
+        grpRecordNote: "Profiles, characters written, and play records.",
+        grpData: "Data and management",
+        grpDataNote: "Hidden words, picture changes, saving, and reset.",
         btnSettings: "⚙️ Settings", close: "✕ Close",
         intro: "Your settings and play records are saved automatically in this browser. They are not lost when you close the page, and you can continue where you left off next time.",
         saveWarn: "⚠️ Could not save your records. Your browser may be running out of storage space. Try reducing the number of words with registered photos, or resetting unneeded records.",
@@ -2974,6 +3157,7 @@
         licensePost: " for the license details.",
         warranty: "This game is provided without warranty. The creator does not guarantee its operation or the saving of records, and is not responsible for any problems or damages arising from its use. Please use it at your own responsibility.",
         backSettings: "← Back to Settings",
+        backToList: "← Back to list",
         featViewNote: "Choose which games and features to use. Only the selected games appear on the home screen (れんそう is also one of the choices). “Reset to default” restores the starting combination (the six games れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき, plus the basic features), and “Select all” turns every game and feature on. After using these, you can still adjust each one individually. Your individual choices are saved as they are. Turning a feature off does not delete its records or progress; turn it back on to continue. Changes apply immediately.",
         presetDefault: "↩️ Reset to default", presetAll: "✅ Select all",
         customAddTitle: "Add your own words",
@@ -3122,6 +3306,30 @@
       }
       ,
       zhHans: {
+        tocTitle: "按想做的事查找",
+        tocNote: "点按想做的事，就会移动到对应的设置处。也可以从下面的分组中查找。",
+        tocName: "想练习写名字",
+        tocVocab: "想调整词语的数量",
+        tocTrace: "想查看学会写的字",
+        tocReport: "想了解孩子的情况",
+        tocNight: "想让夜间画面更护眼",
+        tocHide: "有不想出现的词语",
+        tocBackup: "想保存记录／换到另一台设备",
+        tocFeat: "想选择玩哪些游戏",
+        tocCustom: "想加入家人或宠物的名字",
+        tocSound: "想关掉声音／减少动态",
+        grpWords: "词语范围",
+        grpWordsNote: "出现的词语数量，以及文字的显示方式。",
+        grpPlay: "游戏的选择",
+        grpPlayNote: "使用哪些游戏，以及描写的检查方式和结束提示。",
+        grpSound: "声音与朗读",
+        grpSoundNote: "朗读的速度和声音。",
+        grpScreen: "画面与舒适度",
+        grpScreenNote: "画面的明亮程度、音效和减少动态。",
+        grpRecord: "孩子的记录",
+        grpRecordNote: "档案、学会写的字和游玩记录。",
+        grpData: "数据与管理",
+        grpDataNote: "不出现的词语、更换图片、保存和重置。",
         btnSettings: "⚙️ 设置", close: "✕ 关闭",
         intro: "设置和游玩记录会自动保存在此浏览器中。关闭页面也不会消失，下次打开时可以继续游玩。",
         saveWarn: "⚠️ 无法保存记录。浏览器的可用空间可能不足。请减少登记了照片的词语，或重置不需要的记录后再试。",
@@ -3211,6 +3419,7 @@
         licensePost: "查看。",
         warranty: "本游戏按无担保方式提供。不保证其运行或记录的保存，因使用而产生的问题或损害，作者不承担责任。请自行负责使用。",
         backSettings: "← 返回设置",
+        backToList: "← 返回列表",
         featViewNote: "可以逐个选择游戏·功能使用与否。只有选中的游戏会排列在主页上（「れんそう」也作为游戏之一可选）。“恢复默认”会回到最初的组合（游戏为 れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき 6个＋基本功能），“全选”会打开全部游戏·功能。一并切换后，仍可逐个调整。逐个更改的状态会原样保存。关闭后，该功能的记录和进度不会消失；重新打开即可继续。更改会立即反映到画面上。",
         presetDefault: "↩️ 恢复默认", presetAll: "✅ 全选",
         customAddTitle: "添加自己的词语",
@@ -3356,6 +3565,30 @@
         d_backupLoaded: "已导入。请重新打开页面。"
       },
       zhHant: {
+        tocTitle: "依想做的事尋找",
+        tocNote: "點按想做的事，就會移動到對應的設定處。也可以從下面的分組中尋找。",
+        tocName: "想練習寫名字",
+        tocVocab: "想調整詞語的數量",
+        tocTrace: "想查看學會寫的字",
+        tocReport: "想了解孩子的情況",
+        tocNight: "想讓夜間畫面更護眼",
+        tocHide: "有不想出現的詞語",
+        tocBackup: "想保存紀錄／換到另一台裝置",
+        tocFeat: "想選擇玩哪些遊戲",
+        tocCustom: "想加入家人或寵物的名字",
+        tocSound: "想關掉聲音／減少動態",
+        grpWords: "詞語範圍",
+        grpWordsNote: "出現的詞語數量，以及文字的顯示方式。",
+        grpPlay: "遊戲的選擇",
+        grpPlayNote: "使用哪些遊戲，以及描寫的檢查方式和結束提示。",
+        grpSound: "聲音與朗讀",
+        grpSoundNote: "朗讀的速度和聲音。",
+        grpScreen: "畫面與舒適度",
+        grpScreenNote: "畫面的明亮程度、音效和減少動態。",
+        grpRecord: "孩子的紀錄",
+        grpRecordNote: "檔案、學會寫的字和遊玩紀錄。",
+        grpData: "資料與管理",
+        grpDataNote: "不出現的詞語、更換圖片、保存和重置。",
         btnSettings: "⚙️ 設定", close: "✕ 關閉",
         intro: "設定和遊玩紀錄會自動保存在此瀏覽器中。關閉頁面也不會消失，下次打開時可以繼續遊玩。",
         saveWarn: "⚠️ 無法保存紀錄。瀏覽器的可用空間可能不足。請減少登記了照片的詞語，或重置不需要的紀錄後再試。",
@@ -3445,6 +3678,7 @@
         licensePost: "查看。",
         warranty: "本遊戲按無擔保方式提供。不保證其運行或紀錄的保存，因使用而產生的問題或損害，作者不承擔責任。請自行負責使用。",
         backSettings: "← 返回設定",
+        backToList: "← 返回列表",
         featViewNote: "可以逐個選擇遊戲·功能使用與否。只有選中的遊戲會排列在主頁上（「れんそう」也作為遊戲之一可選）。「恢復預設」會回到最初的組合（遊戲為 れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき 6個＋基本功能），「全選」會打開全部遊戲·功能。一併切換後，仍可逐個調整。逐個更改的狀態會原樣保存。關閉後，該功能的紀錄和進度不會消失；重新打開即可繼續。更改會立即反映到畫面上。",
         presetDefault: "↩️ 恢復預設", presetAll: "✅ 全選",
         customAddTitle: "添加自己的詞語",
@@ -3591,6 +3825,30 @@
       }
       ,
       pt: {
+        tocTitle: "Encontre pelo que você quer fazer",
+        tocNote: "Toque no que você quer fazer e você será levado até essa configuração. Você também pode procurar nos grupos abaixo.",
+        tocName: "Praticar escrever o nome",
+        tocVocab: "Ajustar quantas palavras aparecem",
+        tocTrace: "Ver quais caracteres já sabe escrever",
+        tocReport: "Ver como a criança está indo",
+        tocNight: "Deixar a tela mais suave à noite",
+        tocHide: "Ocultar palavras específicas",
+        tocBackup: "Guardar registros / mudar de aparelho",
+        tocFeat: "Escolher quais jogos aparecem",
+        tocCustom: "Adicionar nomes da família ou do pet",
+        tocSound: "Desligar sons ou reduzir movimentos",
+        grpWords: "Palavras e escrita",
+        grpWordsNote: "Quantas palavras aparecem e como os caracteres são mostrados.",
+        grpPlay: "Escolha dos jogos",
+        grpPlayNote: "Quais jogos usar, como o traçado é verificado e o sinal de término.",
+        grpSound: "Som e leitura em voz alta",
+        grpSoundNote: "Velocidade da leitura e a voz.",
+        grpScreen: "Tela e conforto",
+        grpScreenNote: "Brilho da tela, efeitos sonoros e redução de movimentos.",
+        grpRecord: "Registros da criança",
+        grpRecordNote: "Perfis, caracteres aprendidos e registros de jogo.",
+        grpData: "Dados e gerenciamento",
+        grpDataNote: "Palavras ocultas, troca de imagens, salvamento e redefinição.",
         btnSettings: "⚙️ Configurações", close: "✕ Fechar",
         intro: "As configurações e os registros de jogo são salvos automaticamente neste navegador. Não se perdem ao fechar a página, e você pode continuar de onde parou na próxima vez.",
         saveWarn: "⚠️ Não foi possível salvar os registros. O navegador pode estar com pouco espaço livre. Tente reduzir o número de palavras com fotos registradas ou redefinir registros desnecessários.",
@@ -3680,6 +3938,7 @@
         licensePost: " para os detalhes da licença.",
         warranty: "Este jogo é fornecido sem garantia. O criador não garante seu funcionamento nem o salvamento de registros, e não se responsabiliza por problemas ou danos decorrentes do uso. Use por sua própria conta e risco.",
         backSettings: "← Voltar às configurações",
+        backToList: "← Voltar à lista",
         featViewNote: "Escolha quais jogos e funções usar. Somente os jogos escolhidos aparecem na tela inicial (れんそう também é uma das escolhas). “Restaurar o padrão” volta à combinação inicial (os seis jogos れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき, mais as funções básicas), e “Selecionar tudo” liga todos os jogos e funções. Depois disso, você ainda pode ajustar cada um individualmente. Suas escolhas individuais são salvas como estão. Desligar uma função não apaga seus registros nem progresso; ligue-a de novo para continuar. As mudanças são aplicadas imediatamente.",
         presetDefault: "↩️ Restaurar o padrão", presetAll: "✅ Selecionar tudo",
         customAddTitle: "Adicionar suas próprias palavras",
@@ -3825,6 +4084,30 @@
         d_backupLoaded: "Importado. Reabra a página."
       },
       es: {
+        tocTitle: "Busca por lo que quieres hacer",
+        tocNote: "Toca lo que quieres hacer y llegarás a ese ajuste. También puedes buscar en los grupos de abajo.",
+        tocName: "Practicar escribir el nombre",
+        tocVocab: "Ajustar cuántas palabras aparecen",
+        tocTrace: "Ver qué caracteres ya sabe escribir",
+        tocReport: "Ver cómo va el niño o la niña",
+        tocNight: "Que la pantalla sea suave de noche",
+        tocHide: "Ocultar palabras concretas",
+        tocBackup: "Guardar registros / cambiar de dispositivo",
+        tocFeat: "Elegir qué juegos aparecen",
+        tocCustom: "Añadir nombres de la familia o la mascota",
+        tocSound: "Apagar sonidos o reducir el movimiento",
+        grpWords: "Palabras y escritura",
+        grpWordsNote: "Cuántas palabras aparecen y cómo se muestran los caracteres.",
+        grpPlay: "Elección de juegos",
+        grpPlayNote: "Qué juegos usar, cómo se revisa el trazado y la señal de fin.",
+        grpSound: "Sonido y lectura en voz alta",
+        grpSoundNote: "Velocidad de lectura y la voz.",
+        grpScreen: "Pantalla y comodidad",
+        grpScreenNote: "Brillo de la pantalla, efectos de sonido y reducción del movimiento.",
+        grpRecord: "Registros del niño o la niña",
+        grpRecordNote: "Perfiles, caracteres aprendidos y registros de juego.",
+        grpData: "Datos y gestión",
+        grpDataNote: "Palabras ocultas, cambio de imágenes, guardado y reinicio.",
         btnSettings: "⚙️ Ajustes", close: "✕ Cerrar",
         intro: "Los ajustes y los registros de juego se guardan automáticamente en este navegador. No se pierden al cerrar la página, y puedes continuar donde lo dejaste la próxima vez.",
         saveWarn: "⚠️ No se pudieron guardar los registros. Es posible que el navegador tenga poco espacio libre. Prueba a reducir el número de palabras con fotos registradas o a restablecer registros innecesarios.",
@@ -3914,6 +4197,7 @@
         licensePost: " para ver los detalles de la licencia.",
         warranty: "Este juego se ofrece sin garantía. El creador no garantiza su funcionamiento ni el guardado de registros, y no se responsabiliza de los problemas o daños derivados de su uso. Úsalo bajo tu propia responsabilidad.",
         backSettings: "← Volver a los ajustes",
+        backToList: "← Volver a la lista",
         featViewNote: "Elige qué juegos y funciones usar. Solo los juegos elegidos aparecen en la pantalla de inicio (れんそう también es una de las opciones). «Restaurar el valor predeterminado» vuelve a la combinación inicial (los seis juegos れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき, más las funciones básicas), y «Seleccionar todo» activa todos los juegos y funciones. Después, aún puedes ajustar cada uno individualmente. Tus elecciones individuales se guardan tal cual. Desactivar una función no borra sus registros ni su progreso; vuelve a activarla para continuar. Los cambios se aplican de inmediato.",
         presetDefault: "↩️ Restaurar el valor predeterminado", presetAll: "✅ Seleccionar todo",
         customAddTitle: "Añadir tus propias palabras",
@@ -4060,6 +4344,30 @@
       }
       ,
       vi: {
+        tocTitle: "Tìm theo việc bạn muốn làm",
+        tocNote: "Chạm vào việc bạn muốn làm để đến ngay phần cài đặt đó. Bạn cũng có thể tìm trong các nhóm bên dưới.",
+        tocName: "Luyện viết tên",
+        tocVocab: "Điều chỉnh số từ xuất hiện",
+        tocTrace: "Xem bé đã viết được chữ nào",
+        tocReport: "Xem tình hình của bé",
+        tocNight: "Làm màn hình dịu mắt vào ban đêm",
+        tocHide: "Ẩn những từ cụ thể",
+        tocBackup: "Lưu lại hồ sơ / chuyển sang thiết bị khác",
+        tocFeat: "Chọn trò chơi sẽ hiển thị",
+        tocCustom: "Thêm tên người thân hoặc thú cưng",
+        tocSound: "Tắt âm thanh hoặc giảm chuyển động",
+        grpWords: "Từ vựng và chữ viết",
+        grpWordsNote: "Số từ xuất hiện và cách hiển thị chữ.",
+        grpPlay: "Chọn trò chơi",
+        grpPlayNote: "Dùng trò chơi nào, cách kiểm tra nét vẽ và tín hiệu kết thúc.",
+        grpSound: "Âm thanh và đọc to",
+        grpSoundNote: "Tốc độ đọc và giọng đọc.",
+        grpScreen: "Màn hình và sự dễ chịu",
+        grpScreenNote: "Độ sáng màn hình, hiệu ứng âm thanh và giảm chuyển động.",
+        grpRecord: "Hồ sơ của bé",
+        grpRecordNote: "Hồ sơ cá nhân, chữ đã viết được và hồ sơ chơi.",
+        grpData: "Dữ liệu và quản lý",
+        grpDataNote: "Từ bị ẩn, thay hình, lưu trữ và đặt lại.",
         btnSettings: "⚙️ Cài đặt", close: "✕ Đóng",
         intro: "Cài đặt và bản ghi chơi được tự động lưu trong trình duyệt này. Đóng trang cũng không mất, lần sau mở lại có thể chơi tiếp từ chỗ đã dừng.",
         saveWarn: "⚠️ Không lưu được bản ghi. Trình duyệt có thể sắp hết dung lượng trống. Hãy thử giảm số từ đã đăng ký ảnh, hoặc đặt lại các bản ghi không cần thiết.",
@@ -4149,6 +4457,7 @@
         licensePost: ".",
         warranty: "Trò chơi này được cung cấp không kèm bảo đảm. Tác giả không bảo đảm hoạt động hay việc lưu bản ghi, và không chịu trách nhiệm về sự cố, thiệt hại phát sinh do việc sử dụng. Xin vui lòng tự chịu trách nhiệm khi sử dụng.",
         backSettings: "← Quay lại Cài đặt",
+        backToList: "← Quay lại danh sách",
         featViewNote: "Có thể chọn dùng hay không dùng từng trò chơi/chức năng. Chỉ những trò chơi đã chọn mới xếp trên màn hình chính (「れんそう」 cũng là một trong các trò chơi có thể chọn). “Khôi phục mặc định” đưa về tổ hợp ban đầu (6 trò chơi れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき + các chức năng cơ bản), “Chọn tất cả” bật mọi trò chơi/chức năng. Sau khi chuyển đổi hàng loạt, vẫn có thể chỉnh từng cái một. Trạng thái chỉnh riêng được lưu nguyên như vậy. Tắt đi thì bản ghi và tiến độ của chức năng đó cũng không mất; bật lại là dùng tiếp được. Thay đổi được áp dụng ngay lên màn hình.",
         presetDefault: "↩️ Khôi phục mặc định", presetAll: "✅ Chọn tất cả",
         customAddTitle: "Thêm từ riêng của bạn",
@@ -4294,6 +4603,30 @@
         d_backupLoaded: "Đã nhập. Hãy mở lại trang."
       },
       th: {
+        tocTitle: "ค้นหาจากสิ่งที่อยากทำ",
+        tocNote: "แตะสิ่งที่อยากทำ แล้วจะเลื่อนไปยังการตั้งค่านั้นทันที หรือค้นหาจากกลุ่มด้านล่างก็ได้",
+        tocName: "อยากให้ฝึกเขียนชื่อ",
+        tocVocab: "ปรับจำนวนคำที่ปรากฏ",
+        tocTrace: "ดูว่าตัวอักษรใดเขียนได้แล้ว",
+        tocReport: "ดูพัฒนาการของเด็ก",
+        tocNight: "ทำให้หน้าจอดูสบายตาในตอนกลางคืน",
+        tocHide: "มีคำที่ไม่อยากให้ปรากฏ",
+        tocBackup: "เก็บข้อมูลไว้ / ย้ายไปอุปกรณ์อื่น",
+        tocFeat: "เลือกเกมที่จะแสดง",
+        tocCustom: "เพิ่มชื่อคนในครอบครัวหรือสัตว์เลี้ยง",
+        tocSound: "ปิดเสียงหรือลดการเคลื่อนไหว",
+        grpWords: "ขอบเขตของคำ",
+        grpWordsNote: "จำนวนคำที่ปรากฏ และวิธีแสดงตัวอักษร",
+        grpPlay: "การเลือกเกม",
+        grpPlayNote: "เกมที่จะใช้ วิธีตรวจการลากเส้น และสัญญาณจบเวลา",
+        grpSound: "เสียงและการอ่านออกเสียง",
+        grpSoundNote: "ความเร็วในการอ่านและเสียงอ่าน",
+        grpScreen: "หน้าจอและความสบายตา",
+        grpScreenNote: "ความสว่างของหน้าจอ เสียงเอฟเฟกต์ และการลดการเคลื่อนไหว",
+        grpRecord: "บันทึกของเด็ก",
+        grpRecordNote: "โปรไฟล์ ตัวอักษรที่เขียนได้ และบันทึกการเล่น",
+        grpData: "ข้อมูลและการจัดการ",
+        grpDataNote: "คำที่ซ่อนไว้ การเปลี่ยนรูปภาพ การบันทึก และการรีเซ็ต",
         btnSettings: "⚙️ การตั้งค่า", close: "✕ ปิด",
         intro: "การตั้งค่าและบันทึกการเล่นจะถูกบันทึกโดยอัตโนมัติในเบราว์เซอร์นี้ ปิดหน้าไปก็ไม่หาย เปิดครั้งต่อไปก็เล่นต่อจากเดิมได้",
         saveWarn: "⚠️ บันทึกไม่ได้ เบราว์เซอร์อาจมีพื้นที่ว่างไม่พอ ลองลดจำนวนคำที่ลงทะเบียนรูปภาพ หรือรีเซ็ตบันทึกที่ไม่จำเป็นแล้วลองอีกครั้ง",
@@ -4383,6 +4716,7 @@
         licensePost: "",
         warranty: "เกมนี้ให้บริการโดยไม่มีการรับประกัน ไม่รับประกันการทำงานหรือการบันทึกข้อมูล และผู้สร้างไม่รับผิดชอบต่อปัญหาหรือความเสียหายที่เกิดจากการใช้งาน โปรดใช้งานด้วยความรับผิดชอบของตนเอง",
         backSettings: "← กลับไปการตั้งค่า",
+        backToList: "← กลับไปรายการ",
         featViewNote: "เลือกใช้หรือไม่ใช้ทีละเกม/ฟังก์ชันได้ เฉพาะเกมที่เลือกเท่านั้นที่จะเรียงบนหน้าจอหลัก (「れんそう」 ก็เลือกเป็นเกมหนึ่งได้) “คืนค่าเริ่มต้น” จะกลับไปเป็นชุดเริ่มต้น (เกม 6 อย่าง れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき + ฟังก์ชันพื้นฐาน) “เลือกทั้งหมด” จะเปิดทุกเกม/ฟังก์ชัน หลังจากสลับพร้อมกันแล้ว ยังปรับทีละรายการได้อีก สถานะที่เปลี่ยนทีละรายการจะถูกบันทึกไว้ตามนั้น แม้ปิดไป บันทึกและความคืบหน้าของฟังก์ชันนั้นก็ไม่หาย เปิดกลับก็ใช้ต่อได้ การเปลี่ยนแปลงจะมีผลบนหน้าจอทันที",
         presetDefault: "↩️ คืนค่าเริ่มต้น", presetAll: "✅ เลือกทั้งหมด",
         customAddTitle: "เพิ่มคำเฉพาะของคุณ",
@@ -4529,6 +4863,30 @@
       }
       ,
       ko: {
+        tocTitle: "하고 싶은 것으로 찾기",
+        tocNote: "하고 싶은 것을 누르면 해당 설정이 있는 곳으로 이동합니다. 아래 묶음에서도 찾을 수 있습니다.",
+        tocName: "이름 쓰기 연습을 시키고 싶어요",
+        tocVocab: "단어의 양을 조절하고 싶어요",
+        tocTrace: "쓸 수 있게 된 글자를 확인하고 싶어요",
+        tocReport: "아이의 모습을 알고 싶어요",
+        tocNight: "밤에 눈이 편안하게 하고 싶어요",
+        tocHide: "보여 주고 싶지 않은 단어가 있어요",
+        tocBackup: "기록을 남기고 싶어요 / 다른 기기로 옮기고 싶어요",
+        tocFeat: "놀이를 고르고 싶어요",
+        tocCustom: "가족이나 반려동물의 이름을 넣고 싶어요",
+        tocSound: "소리를 끄거나 움직임을 줄이고 싶어요",
+        grpWords: "단어의 범위",
+        grpWordsNote: "나오는 단어의 양과 글자의 표시 방법입니다.",
+        grpPlay: "놀이 고르기",
+        grpPlayNote: "사용할 놀이와, 따라 쓰기 판정, 마침 신호입니다.",
+        grpSound: "소리와 읽어 주기",
+        grpSoundNote: "읽는 속도와 목소리입니다.",
+        grpScreen: "화면과 보기 편함",
+        grpScreenNote: "화면 밝기, 효과음과 움직임 줄이기입니다.",
+        grpRecord: "아이의 기록",
+        grpRecordNote: "프로필, 쓸 수 있게 된 글자와 놀이 기록입니다.",
+        grpData: "데이터와 관리",
+        grpDataNote: "보여 주지 않을 단어, 그림 바꾸기, 저장과 초기화입니다.",
         btnSettings: "⚙️ 설정", close: "✕ 닫기",
         intro: "설정과 플레이 기록은 이 브라우저 안에 자동으로 저장됩니다. 페이지를 닫아도 사라지지 않고, 다음에 열었을 때도 이어서 플레이할 수 있습니다.",
         saveWarn: "⚠️ 기록을 저장하지 못했습니다. 브라우저의 빈 공간이 부족할 수 있습니다. 사진을 등록한 단어를 줄이거나, 불필요한 기록을 초기화한 뒤 다시 시도해 주세요.",
@@ -4618,6 +4976,7 @@
         licensePost: "에서 확인할 수 있습니다.",
         warranty: "이 게임은 무보증으로 제공됩니다. 동작이나 기록 저장을 보증하는 것이 아니며, 이용으로 생긴 문제·손해에 대해 제작자는 책임을 지지 않습니다. 이용은 자기 책임으로 부탁드립니다.",
         backSettings: "← 설정으로 돌아가기",
+        backToList: "← 목록으로 돌아가기",
         featViewNote: "게임·기능별로 사용할지 사용하지 않을지 선택할 수 있습니다. 선택한 게임만 홈 화면에 늘어섭니다('れんそう'도 게임 중 하나로 선택할 수 있습니다). '기본값으로 되돌리기'로는 처음 조합(게임은 れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき 6개 + 기본 기능)으로, '전부 선택'으로는 모든 게임·기능을 켤 수 있습니다. 한꺼번에 전환한 뒤에도 하나씩 조정할 수 있습니다. 개별적으로 바꾼 상태는 그대로 저장됩니다. 꺼도 그 기능의 기록이나 진행 상황은 사라지지 않습니다. 다시 켜면 이어서 사용할 수 있습니다. 변경은 즉시 화면에 반영됩니다.",
         presetDefault: "↩️ 기본값으로 되돌리기", presetAll: "✅ 전부 선택",
         customAddTitle: "나만의 단어 추가",
@@ -4763,6 +5122,30 @@
         d_backupLoaded: "불러왔습니다. 페이지를 다시 열어 주세요."
       },
       easy: {
+        tocTitle: "やりたいことから さがす",
+        tocNote: "したいことを タップすると、その せっていが ある ところまで うごきます。下の まとまりからも さがせます。",
+        tocName: "名前を れんしゅうさせたい",
+        tocVocab: "ことばの 数を かえたい",
+        tocTrace: "書けた 文字を 見たい",
+        tocReport: "子どもの ようすを 知りたい",
+        tocNight: "夜に 目に やさしくしたい",
+        tocHide: "出したくない ことばが ある",
+        tocBackup: "きろくを のこしたい・べつの たんまつに うつしたい",
+        tocFeat: "あそびを えらびたい",
+        tocCustom: "家族や ペットの 名前を 入れたい",
+        tocSound: "音を 消したい・動きを 止めたい",
+        grpWords: "ことばの 広さ",
+        grpWordsNote: "出てくる ことばの 数と、文字の 出し方です。",
+        grpPlay: "あそびの えらび方",
+        grpPlayNote: "使う あそびと、なぞりがきの 見方と、おしまいの 合図です。",
+        grpSound: "音と 読み上げ",
+        grpSoundNote: "声の 速さと、声の しゅるいです。",
+        grpScreen: "画面と 見やすさ",
+        grpScreenNote: "画面の 明るさと、音と 動きの せっていです。",
+        grpRecord: "子どもの きろくと かんり",
+        grpRecordNote: "プロフィールと、書けた 文字と、あそんだ きろくです。",
+        grpData: "データと かんり",
+        grpDataNote: "出さない ことば、絵の さしかえ、ほぞんと リセットです。",
         btnSettings: "⚙️ せってい",
         close: "✕ とじる",
         intro: "せっていと あそんだ きろくは、この ブラウザの 中に 自動で ほぞん されます。ページを とじても 消えません。次に 開いた ときも、つづきから あそべます。",
@@ -4883,6 +5266,7 @@
         licensePost: "で かくにん できます。",
         warranty: "この ゲームは ほしょう なしで 出されます。動きや きろくの ほぞんは たしかでは ありません。使って もんだいが あっても 作者は せきにんを もちません。自分の せきにんで 使って ください。",
         backSettings: "← せっていに もどる",
+        backToList: "← いちらんに もどる",
         featViewNote: "あそび・きのうごとに 使う・使わないを えらべます。えらんだ あそびだけが ホーム画面に ならびます（「れんそう」も あそびの 1つとして えらべます）。「デフォルトに もどす」で はじめの 組み合わせ（あそびは れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがきの 6つ＋きほんの きのう）に、「全部 えらぶ」で すべての あそび・きのうを オンに できます。まとめて かえた あと、1つずつ かえることも できます。1つずつ かえた ことは、そのまま ほぞん されます。オフにしても、その きのうの きろくや 進み方は 消えません。オンに もどせば つづきから 使えます。かえた ことは すぐに 画面に 出ます。",
         presetDefault: "↩️ デフォルトに もどす",
         presetAll: "✅ 全部 えらぶ",
@@ -5075,6 +5459,30 @@
         d_backupLoaded: "読みこみました。ページを 開き直して ください。"
       },
       fr: {
+        tocTitle: "Chercher par ce que vous voulez faire",
+        tocNote: "Touchez ce que vous voulez faire pour arriver directement au réglage correspondant. Vous pouvez aussi chercher dans les groupes ci-dessous.",
+        tocName: "S'entraîner à écrire son nom",
+        tocVocab: "Régler le nombre de mots",
+        tocTrace: "Voir les caractères déjà su écrire",
+        tocReport: "Voir comment va l'enfant",
+        tocNight: "Un écran plus doux le soir",
+        tocHide: "Masquer certains mots",
+        tocBackup: "Garder les données / changer d'appareil",
+        tocFeat: "Choisir les jeux affichés",
+        tocCustom: "Ajouter les noms de la famille ou de l'animal",
+        tocSound: "Couper les sons ou réduire les animations",
+        grpWords: "Mots et écriture",
+        grpWordsNote: "Le nombre de mots affichés et la façon de montrer les caractères.",
+        grpPlay: "Choix des jeux",
+        grpPlayNote: "Les jeux utilisés, la vérification du tracé et le signal de fin.",
+        grpSound: "Son et lecture à voix haute",
+        grpSoundNote: "La vitesse de lecture et la voix.",
+        grpScreen: "Écran et confort",
+        grpScreenNote: "La luminosité, les effets sonores et la réduction des animations.",
+        grpRecord: "Données de l'enfant",
+        grpRecordNote: "Les profils, les caractères appris et l'historique de jeu.",
+        grpData: "Données et gestion",
+        grpDataNote: "Mots masqués, changement d'images, sauvegarde et réinitialisation.",
         btnSettings: "⚙️ Réglages", close: "✕ Fermer",
         intro: "Vos réglages et vos parties sont enregistrés automatiquement dans ce navigateur. Ils ne disparaissent pas quand vous fermez la page, et vous pouvez reprendre où vous vous étiez arrêté la fois suivante.",
         saveWarn: "⚠️ Impossible d'enregistrer vos données. Votre navigateur manque peut-être d'espace libre. Essayez de réduire le nombre de mots avec des photos enregistrées, ou de réinitialiser les données inutiles.",
@@ -5164,6 +5572,7 @@
         licensePost: " pour les détails de la licence.",
         warranty: "Ce jeu est fourni sans garantie. Le créateur ne garantit pas son fonctionnement ni l'enregistrement des données, et n'est pas responsable des problèmes ou dommages résultant de son utilisation. Veuillez l'utiliser sous votre propre responsabilité.",
         backSettings: "← Retour aux réglages",
+        backToList: "← Retour à la liste",
         featViewNote: "Choisissez quels jeux et quelles fonctions utiliser. Seuls les jeux choisis apparaissent sur l'écran d'accueil (れんそう fait aussi partie des choix). « Rétablir par défaut » restaure la combinaison de départ (les six jeux れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき, plus les fonctions de base), et « Tout sélectionner » active tous les jeux et toutes les fonctions. Après les avoir utilisés, vous pouvez toujours ajuster chacun individuellement. Vos choix individuels sont enregistrés tels quels. Désactiver une fonction ne supprime ni ses données ni sa progression ; réactivez-la pour continuer. Les changements s'appliquent immédiatement.",
         presetDefault: "↩️ Rétablir par défaut", presetAll: "✅ Tout sélectionner",
         customAddTitle: "Ajouter vos propres mots",
@@ -5309,6 +5718,30 @@
         d_backupLoaded: "Importé. Veuillez rouvrir la page."
       },
       de: {
+        tocTitle: "Nach dem Ziel suchen",
+        tocNote: "Tippen Sie auf das, was Sie tun möchten, und Sie gelangen direkt zu dieser Einstellung. Sie können auch in den Gruppen unten suchen.",
+        tocName: "Den Namen schreiben üben",
+        tocVocab: "Die Anzahl der Wörter anpassen",
+        tocTrace: "Sehen, welche Zeichen schon geschrieben werden können",
+        tocReport: "Sehen, wie es dem Kind geht",
+        tocNight: "Den Bildschirm nachts augenfreundlich machen",
+        tocHide: "Bestimmte Wörter nicht anzeigen",
+        tocBackup: "Daten behalten / auf ein anderes Gerät übertragen",
+        tocFeat: "Auswählen, welche Spiele erscheinen",
+        tocCustom: "Namen von Familie oder Haustier hinzufügen",
+        tocSound: "Töne ausschalten oder Bewegung verringern",
+        grpWords: "Wörter und Schrift",
+        grpWordsNote: "Wie viele Wörter erscheinen und wie Zeichen angezeigt werden.",
+        grpPlay: "Spiele auswählen",
+        grpPlayNote: "Welche Spiele verwendet werden, wie das Nachzeichnen geprüft wird und das Endsignal.",
+        grpSound: "Ton und Vorlesen",
+        grpSoundNote: "Lesegeschwindigkeit und Stimme.",
+        grpScreen: "Bildschirm und Komfort",
+        grpScreenNote: "Bildschirmhelligkeit, Soundeffekte und weniger Bewegung.",
+        grpRecord: "Daten des Kindes",
+        grpRecordNote: "Profile, gelernte Zeichen und Spielverlauf.",
+        grpData: "Daten und Verwaltung",
+        grpDataNote: "Ausgeblendete Wörter, Bilder ändern, Speichern und Zurücksetzen.",
         btnSettings: "⚙️ Einstellungen", close: "✕ Schließen",
         intro: "Ihre Einstellungen und Spielstände werden automatisch in diesem Browser gespeichert. Sie gehen nicht verloren, wenn Sie die Seite schließen, und Sie können beim nächsten Mal dort weiterspielen, wo Sie aufgehört haben.",
         saveWarn: "⚠️ Die Daten konnten nicht gespeichert werden. Möglicherweise hat Ihr Browser zu wenig freien Speicherplatz. Verringern Sie die Zahl der Wörter mit registrierten Fotos oder setzen Sie nicht benötigte Daten zurück.",
@@ -5398,6 +5831,7 @@
         licensePost: " für die Einzelheiten der Lizenz.",
         warranty: "Dieses Spiel wird ohne Gewährleistung bereitgestellt. Der Ersteller garantiert weder seinen Betrieb noch das Speichern von Daten und ist nicht verantwortlich für Probleme oder Schäden, die aus seiner Nutzung entstehen. Bitte nutzen Sie es in eigener Verantwortung.",
         backSettings: "← Zurück zu den Einstellungen",
+        backToList: "← Zurück zur Liste",
         featViewNote: "Wählen Sie, welche Spiele und Funktionen verwendet werden. Nur die gewählten Spiele erscheinen auf dem Startbildschirm (れんそう ist auch eine der Auswahlmöglichkeiten). „Auf Standard zurücksetzen“ stellt die Anfangskombination wieder her (die sechs Spiele れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき plus die Grundfunktionen), und „Alle auswählen“ schaltet jedes Spiel und jede Funktion ein. Danach können Sie jedes Element weiterhin einzeln anpassen. Ihre einzelnen Auswahlentscheidungen werden so gespeichert, wie sie sind. Das Ausschalten einer Funktion löscht weder ihre Daten noch ihren Fortschritt; schalten Sie sie wieder ein, um fortzufahren. Änderungen wirken sich sofort aus.",
         presetDefault: "↩️ Auf Standard zurücksetzen", presetAll: "✅ Alle auswählen",
         customAddTitle: "Eigene Wörter hinzufügen",
@@ -5543,6 +5977,30 @@
         d_backupLoaded: "Importiert. Bitte öffnen Sie die Seite erneut."
       },
       it: {
+        tocTitle: "Cerca in base a cosa vuoi fare",
+        tocNote: "Tocca quello che vuoi fare e arriverai subito a quell'impostazione. Puoi anche cercare nei gruppi qui sotto.",
+        tocName: "Esercitarsi a scrivere il nome",
+        tocVocab: "Regolare quante parole compaiono",
+        tocTrace: "Vedere quali caratteri sa già scrivere",
+        tocReport: "Vedere come sta andando il bambino",
+        tocNight: "Schermo più delicato di notte",
+        tocHide: "Nascondere parole specifiche",
+        tocBackup: "Conservare i dati / passare a un altro dispositivo",
+        tocFeat: "Scegliere quali giochi mostrare",
+        tocCustom: "Aggiungere nomi di famiglia o dell'animale",
+        tocSound: "Spegnere i suoni o ridurre le animazioni",
+        grpWords: "Parole e scrittura",
+        grpWordsNote: "Quante parole compaiono e come vengono mostrati i caratteri.",
+        grpPlay: "Scelta dei giochi",
+        grpPlayNote: "Quali giochi usare, come viene controllato il tracciamento e il segnale di fine.",
+        grpSound: "Suono e lettura ad alta voce",
+        grpSoundNote: "Velocità di lettura e voce.",
+        grpScreen: "Schermo e comfort",
+        grpScreenNote: "Luminosità dello schermo, effetti sonori e riduzione delle animazioni.",
+        grpRecord: "Dati del bambino",
+        grpRecordNote: "Profili, caratteri imparati e cronologia di gioco.",
+        grpData: "Dati e gestione",
+        grpDataNote: "Parole nascoste, cambio delle immagini, salvataggio e ripristino.",
         btnSettings: "⚙️ Impostazioni", close: "✕ Chiudi",
         intro: "Le impostazioni e i dati di gioco vengono salvati automaticamente in questo browser. Non si perdono quando chiudi la pagina e la volta successiva puoi continuare da dove eri rimasto.",
         saveWarn: "⚠️ Non è stato possibile salvare i dati. Il browser potrebbe avere poco spazio libero. Prova a ridurre il numero di parole con foto registrate o a reimpostare i dati non necessari.",
@@ -5632,6 +6090,7 @@
         licensePost: " per i dettagli della licenza.",
         warranty: "Questo gioco è fornito senza garanzia. Il creatore non garantisce il suo funzionamento né il salvataggio dei dati, e non è responsabile di problemi o danni derivanti dal suo utilizzo. Usalo sotto la tua responsabilità.",
         backSettings: "← Torna alle impostazioni",
+        backToList: "← Torna all'elenco",
         featViewNote: "Scegli quali giochi e funzioni usare. Solo i giochi scelti appaiono nella schermata iniziale (anche れんそう è tra le scelte). «Ripristina predefiniti» riporta la combinazione iniziale (i sei giochi れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき, più le funzioni di base), e «Seleziona tutto» attiva ogni gioco e funzione. Dopo averli usati, puoi comunque regolare ciascuno singolarmente. Le tue scelte individuali vengono salvate così come sono. Disattivare una funzione non elimina i suoi dati né i suoi progressi; riattivala per continuare. Le modifiche si applicano subito.",
         presetDefault: "↩️ Ripristina predefiniti", presetAll: "✅ Seleziona tutto",
         customAddTitle: "Aggiungi le tue parole",
@@ -5777,6 +6236,30 @@
         d_backupLoaded: "Importato. Riapri la pagina."
       },
       id: {
+        tocTitle: "Cari dari yang ingin dilakukan",
+        tocNote: "Ketuk yang ingin Anda lakukan untuk langsung menuju pengaturan tersebut. Anda juga bisa mencari di kelompok di bawah ini.",
+        tocName: "Berlatih menulis nama",
+        tocVocab: "Mengatur jumlah kata yang muncul",
+        tocTrace: "Melihat huruf yang sudah bisa ditulis",
+        tocReport: "Melihat keadaan anak",
+        tocNight: "Membuat layar lebih nyaman di malam hari",
+        tocHide: "Menyembunyikan kata tertentu",
+        tocBackup: "Menyimpan catatan / pindah ke perangkat lain",
+        tocFeat: "Memilih permainan yang tampil",
+        tocCustom: "Menambahkan nama keluarga atau hewan peliharaan",
+        tocSound: "Mematikan suara atau mengurangi gerakan",
+        grpWords: "Kata dan tulisan",
+        grpWordsNote: "Jumlah kata yang muncul dan cara huruf ditampilkan.",
+        grpPlay: "Memilih permainan",
+        grpPlayNote: "Permainan yang dipakai, cara penilaian menjiplak, dan tanda selesai.",
+        grpSound: "Suara dan bacaan",
+        grpSoundNote: "Kecepatan membaca dan suara.",
+        grpScreen: "Layar dan kenyamanan",
+        grpScreenNote: "Kecerahan layar, efek suara, dan pengurangan gerakan.",
+        grpRecord: "Catatan anak",
+        grpRecordNote: "Profil, huruf yang sudah bisa ditulis, dan catatan bermain.",
+        grpData: "Data dan pengelolaan",
+        grpDataNote: "Kata yang disembunyikan, mengganti gambar, penyimpanan, dan reset.",
         btnSettings: "⚙️ Pengaturan", close: "✕ Tutup",
         intro: "Pengaturan dan catatan permainan Anda tersimpan otomatis di browser ini. Tidak hilang saat halaman ditutup, dan lain kali Anda dapat melanjutkan dari tempat terakhir.",
         saveWarn: "⚠️ Catatan tidak dapat disimpan. Browser Anda mungkin kekurangan ruang kosong. Coba kurangi jumlah kata yang didaftarkan fotonya, atau atur ulang catatan yang tidak diperlukan.",
@@ -5866,6 +6349,7 @@
         licensePost: " untuk rincian lisensinya.",
         warranty: "Permainan ini disediakan tanpa jaminan. Pembuat tidak menjamin pengoperasiannya maupun penyimpanan catatan, dan tidak bertanggung jawab atas masalah atau kerusakan yang timbul dari penggunaannya. Silakan gunakan dengan tanggung jawab Anda sendiri.",
         backSettings: "← Kembali ke Pengaturan",
+        backToList: "← Kembali ke daftar",
         featViewNote: "Pilih permainan dan fitur mana yang akan digunakan. Hanya permainan yang dipilih yang muncul di layar utama (れんそう juga salah satu pilihannya). “Kembalikan ke default” memulihkan kombinasi awal (enam permainan れんそう・しりとり・もじあそび・ごじゅうおん ならべ・おととことば・なぞりがき, ditambah fitur dasar), dan “Pilih semua” menghidupkan setiap permainan dan fitur. Setelah menggunakannya, Anda tetap dapat menyesuaikan masing-masing secara terpisah. Pilihan Anda disimpan apa adanya. Mematikan fitur tidak menghapus catatan atau kemajuannya; hidupkan kembali untuk melanjutkan. Perubahan langsung diterapkan.",
         presetDefault: "↩️ Kembalikan ke default", presetAll: "✅ Pilih semua",
         customAddTitle: "Tambahkan kata Anda sendiri",
@@ -6015,6 +6499,23 @@
          ルビは見出し・ボタン等のここにある文言だけに付け、本文（説明文）は
          I18N.easy の平文（ふりがな無し・やさしい言葉・小学校3年生までの漢字）を使う。 */
       var EASY_HTML = {
+        tocTitle: "やりたいことから さがす",
+        tocName: "<ruby>名前<rt>なまえ</rt></ruby>を れんしゅうさせたい",
+        tocVocab: "ことばの <ruby>数<rt>かず</rt></ruby>を かえたい",
+        tocTrace: "<ruby>書<rt>か</rt></ruby>けた <ruby>文字<rt>もじ</rt></ruby>を <ruby>見<rt>み</rt></ruby>たい",
+        tocReport: "<ruby>子<rt>こ</rt></ruby>どもの ようすを <ruby>知<rt>し</rt></ruby>りたい",
+        tocNight: "<ruby>夜<rt>よる</rt></ruby>に <ruby>目<rt>め</rt></ruby>に やさしくしたい",
+        tocHide: "<ruby>出<rt>だ</rt></ruby>したくない ことばが ある",
+        tocBackup: "きろくを のこしたい・べつの たんまつに うつしたい",
+        tocFeat: "あそびを えらびたい",
+        tocCustom: "<ruby>家族<rt>かぞく</rt></ruby>や ペットの <ruby>名前<rt>なまえ</rt></ruby>を <ruby>入<rt>い</rt></ruby>れたい",
+        tocSound: "<ruby>音<rt>おと</rt></ruby>を <ruby>消<rt>け</rt></ruby>したい・<ruby>動<rt>うご</rt></ruby>きを <ruby>止<rt>と</rt></ruby>めたい",
+        grpWords: "ことばの <ruby>広<rt>ひろ</rt></ruby>さ",
+        grpPlay: "あそびの えらび<ruby>方<rt>かた</rt></ruby>",
+        grpSound: "<ruby>音<rt>おと</rt></ruby>と <ruby>読<rt>よ</rt></ruby>み<ruby>上<rt>あ</rt></ruby>げ",
+        grpScreen: "<ruby>画面<rt>がめん</rt></ruby>と <ruby>見<rt>み</rt></ruby>やすさ",
+        grpRecord: "<ruby>子<rt>こ</rt></ruby>どもの きろくと かんり",
+        grpData: "データと かんり",
         btnSettings: "⚙️ <ruby>設定<rt>せってい</rt></ruby>",
         close: "✕ <ruby>閉<rt>と</rt></ruby>じる",
         langLabel: "<ruby>表示<rt>ひょうじ</rt></ruby><ruby>言語<rt>げんご</rt></ruby> / Language",
@@ -6078,6 +6579,7 @@
         aboutTitle: "この ゲームについて",
         creditAuthor: "<ruby>作者<rt>さくしゃ</rt></ruby>： @kagoya",
         backSettings: "← <ruby>設定<rt>せってい</rt></ruby>に <ruby>戻<rt>もど</rt></ruby>る",
+        backToList: "← いちらんに <ruby>戻<rt>もど</rt></ruby>る",
         presetDefault: "↩️ デフォルトに <ruby>戻<rt>もど</rt></ruby>す",
         presetAll: "✅ <ruby>全部<rt>ぜんぶ</rt></ruby><ruby>選<rt>えら</rt></ruby>ぶ",
         customAddTitle: "うちの<ruby>子<rt>こ</rt></ruby>の <ruby>言葉<rt>ことば</rt></ruby>を <ruby>追加<rt>ついか</rt></ruby>",
@@ -8641,8 +9143,90 @@
         if (typeof renderNzSpecialUI === "function") renderNzSpecialUI();
         if (typeof updateExcludeSummary === "function") updateExcludeSummary();
       }
+      /* ===== 設定の2階層ナビゲーション =====
+         1階層目（最初の画面）: 言語・目次・6グループの行だけを出す短い一覧。
+         2階層目（グループ画面）: 選んだグループの設定カードだけを出し、
+         上部の「← 一覧に戻る」で最初の画面へ戻る。長いスクロールは不要になる。
+         設定カード自体・初期値・保存形式は従来どおりで、表示の切り替えだけを行う。 */
+      var langBarEl = document.getElementById("langBar");
+      var adultGroupBar = document.getElementById("adultGroupBar");
+      var adultGroupBarTitle = document.getElementById("adultGroupBarTitle");
+      var adultGroupNav = document.getElementById("adultGroupNav");
+      var SET_GROUPS = {
+        words: { head: "grp-words", titleKey: "grpWords", cards: ["set-age", "set-vocab", "set-text", "set-custom"] },
+        play: { head: "grp-play", titleKey: "grpPlay", cards: ["set-feat", "set-nz", "set-timer"] },
+        sound: { head: "grp-sound", titleKey: "grpSound", cards: ["set-rate", "set-voice"] },
+        screen: { head: "grp-screen", titleKey: "grpScreen", cards: ["set-night", "set-sm"] },
+        record: { head: "grp-record", titleKey: "grpRecord", cards: ["set-prof", "set-nzrec", "set-report", "set-manage"] },
+        data: { head: "grp-data", titleKey: "grpData", cards: ["set-excl", "set-photo", "set-backup", "set-reset", "set-about"] }
+      };
+      var SUBPAGE_GROUP = { feature: "play", custom: "words", exclude: "data", photo: "data", manage: "record", nazori: "record" };
+      var currentSettingsGroup = null;
+      var adultReturnGroup = null;
+      function setGroupBarTitle(key) {
+        if (!adultGroupBarTitle) return;
+        if (uiLang === "easy" && typeof EASY_HTML !== "undefined" && EASY_HTML[key] != null) adultGroupBarTitle.innerHTML = EASY_HTML[key];
+        else adultGroupBarTitle.textContent = ST(key);
+      }
+      function showSettingsLayer(group) {
+        currentSettingsGroup = group || null;
+        if (adultMainView) adultMainView.hidden = false;
+        if (adultFeatureView) adultFeatureView.hidden = true;
+        if (adultCustomView) adultCustomView.hidden = true;
+        if (adultExcludeView) adultExcludeView.hidden = true;
+        if (adultPhotoView) adultPhotoView.hidden = true;
+        if (adultManageView) adultManageView.hidden = true;
+        if (adultNazoriView) adultNazoriView.hidden = true;
+        var home = !group;
+        if (langBarEl) langBarEl.hidden = !home;
+        if (adultMainView) {
+          var introEl = adultMainView.querySelector(".adult-intro");
+          if (introEl) introEl.hidden = !home;
+        }
+        var tocEl = document.getElementById("set-toc");
+        if (tocEl) tocEl.hidden = !home;
+        if (adultGroupNav) adultGroupNav.hidden = !home;
+        if (adultGroupBar) adultGroupBar.hidden = home;
+        if (!home && SET_GROUPS[group]) setGroupBarTitle(SET_GROUPS[group].titleKey);
+        for (var g in SET_GROUPS) {
+          var def = SET_GROUPS[g];
+          var show = !home && g === group;
+          var headEl = document.getElementById(def.head);
+          if (headEl) headEl.hidden = !show;
+          def.cards.forEach(function (cid) { var c = document.getElementById(cid); if (c) c.hidden = !show; });
+        }
+        if (home) updateAdultSummaries();
+        adultPanel.scrollTop = 0;
+      }
+      /* 目次（やりたいことから さがす）用: グループ画面へ進んで目的の設定をハイライトする */
+      window.__openSettingGroup = function (group, targetId) {
+        showSettingsLayer(group);
+        if (!targetId) return;
+        window.setTimeout(function () {
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var reduce = document.body.classList.contains("rm") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+          var card = el.closest ? (el.closest(".adult-card") || el) : el;
+          card.classList.remove("set-flash");
+          void card.offsetWidth;
+          card.classList.add("set-flash");
+          window.setTimeout(function () { card.classList.remove("set-flash"); }, 1900);
+          if (el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+        }, 60);
+      };
+      document.querySelectorAll(".group-nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { showSettingsLayer(btn.getAttribute("data-group")); });
+      });
+      var backFromGroupBtn = document.getElementById("backFromGroup");
+      if (backFromGroupBtn) backFromGroupBtn.addEventListener("click", function () { showSettingsLayer(null); });
       function showAdultView(name) {
-        if (adultMainView) adultMainView.hidden = name !== "main";
+        if (name === "main") { showSettingsLayer(null); return; }
+        if (name === "back") { showSettingsLayer(adultReturnGroup); return; }
+        adultReturnGroup = currentSettingsGroup || SUBPAGE_GROUP[name] || null;
+        if (adultMainView) adultMainView.hidden = true;
+        if (langBarEl) langBarEl.hidden = true;
+        if (adultGroupBar) adultGroupBar.hidden = true;
         if (adultFeatureView) adultFeatureView.hidden = name !== "feature";
         if (adultCustomView) adultCustomView.hidden = name !== "custom";
         if (adultExcludeView) adultExcludeView.hidden = name !== "exclude";
@@ -8655,7 +9239,6 @@
         if (name === "exclude" && typeof renderExcludeUI === "function") renderExcludeUI();
         if (name === "photo" && typeof renderPhotoUI === "function") renderPhotoUI();
         if (name === "manage") { if (typeof resetManageConfirm === "function") resetManageConfirm(); if (typeof renderManageUI === "function") renderManageUI(); }
-        if (name === "main") updateAdultSummaries();
         adultPanel.scrollTop = 0;
       }
       var openFeaturePageBtn = document.getElementById("openFeaturePage");
@@ -8663,29 +9246,30 @@
       var openCustomPageBtn = document.getElementById("openCustomPage");
       if (openCustomPageBtn) openCustomPageBtn.addEventListener("click", function () { showAdultView("custom"); });
       var backFromFeatureBtn = document.getElementById("backFromFeature");
-      if (backFromFeatureBtn) backFromFeatureBtn.addEventListener("click", function () { showAdultView("main"); });
+      if (backFromFeatureBtn) backFromFeatureBtn.addEventListener("click", function () { showAdultView("back"); });
       var backFromCustomBtn = document.getElementById("backFromCustom");
-      if (backFromCustomBtn) backFromCustomBtn.addEventListener("click", function () { showAdultView("main"); });
+      if (backFromCustomBtn) backFromCustomBtn.addEventListener("click", function () { showAdultView("back"); });
       var openExcludePageBtn = document.getElementById("openExcludePage");
       if (openExcludePageBtn) openExcludePageBtn.addEventListener("click", function () { showAdultView("exclude"); });
       var backFromExcludeBtn = document.getElementById("backFromExclude");
-      if (backFromExcludeBtn) backFromExcludeBtn.addEventListener("click", function () { showAdultView("main"); });
+      if (backFromExcludeBtn) backFromExcludeBtn.addEventListener("click", function () { showAdultView("back"); });
       var openPhotoPageBtn = document.getElementById("openPhotoPage");
       if (openPhotoPageBtn) openPhotoPageBtn.addEventListener("click", function () { showAdultView("photo"); });
       var backFromPhotoBtn = document.getElementById("backFromPhoto");
-      if (backFromPhotoBtn) backFromPhotoBtn.addEventListener("click", function () { showAdultView("main"); });
+      if (backFromPhotoBtn) backFromPhotoBtn.addEventListener("click", function () { showAdultView("back"); });
       var openManagePageBtn = document.getElementById("openManagePage");
       if (openManagePageBtn) openManagePageBtn.addEventListener("click", function () { showAdultView("manage"); });
       var backFromManageBtn = document.getElementById("backFromManage");
-      if (backFromManageBtn) backFromManageBtn.addEventListener("click", function () { showAdultView("main"); });
+      if (backFromManageBtn) backFromManageBtn.addEventListener("click", function () { showAdultView("back"); });
       var openNazoriPageBtn = document.getElementById("openNazoriPage");
       if (openNazoriPageBtn) openNazoriPageBtn.addEventListener("click", function () { showAdultView("nazori"); });
       var backFromNazoriBtn = document.getElementById("backFromNazori");
-      if (backFromNazoriBtn) backFromNazoriBtn.addEventListener("click", function () { showAdultView("main"); });
+      if (backFromNazoriBtn) backFromNazoriBtn.addEventListener("click", function () { showAdultView("back"); });
       document.getElementById("adultBtn").addEventListener("click", function () { showAdultView("main"); });
       document.getElementById("adultClose").addEventListener("click", function () { showAdultView("main"); });
       updateAdultSummaries();
       renderAdult();
+      showSettingsLayer(null);
 
       /* ===== おと（読み上げ）共通スイッチ =====
          スイッチ本体は画面上部のバー（#soundBtn）に置き、各遊び・図鑑などの

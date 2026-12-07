@@ -4,7 +4,7 @@
 
 Ein Wortspiel für Kleinkinder, das im Browser gespielt wird und spielerisch den Wortschatz erweitert. **Komplett kostenlos – keine Gebühren.**
 
-Aktuelle Version: **3.9**
+Aktuelle Version: **4.0**
 
 **▶ Spielen: https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Aktuelle Version: **3.9**
 - なぞりがき bietet außerdem eine „とくべつ“-Übung, bei der nur registrierte Zeichen wie der Name des Kindes in der richtigen Reihenfolge geübt werden. Geschriebene Zeichen werden gespeichert (🌸 in der Zeichentabelle und eine Übersicht für Erwachsene „かけた もじの きろく“), und bei „みほんなし“ wird die Vorlage nur kurz gezeigt, bevor aus dem Gedächtnis geschrieben wird (bei Gelingen wird ein ⭐ eingetragen)
 - Die Erklärungen auf der Seite „Einstellungen“ können in 14 Sprachen gewählt werden (Japanisch, einfaches Japanisch mit Furigana, English, vereinfachtes Chinesisch, traditionelles Chinesisch, Português, Español, Vietnamesisch, Thailändisch, Koreanisch, Français, Deutsch, Italiano, Bahasa Indonesia). Die Begriffe und Wörter im Spiel bleiben auf Japanisch
 - Der Bildschirm „Einstellungen“ hat außerdem eine Schaltfläche, die den Katalog für Erwachsene (PDF) in der gewählten Sprache öffnet
+- Die Einstellungen sind nach Zweck in Gruppen geordnet, und das Verzeichnis „Suchen nach dem, was du tun möchtest“ auf dem ersten Bildschirm führt direkt zur gewünschten Einstellung
 - Profile für Geschwister, für bis zu 3 Kinder. Es gibt außerdem den 保護者レポート, das 「きろく」 und eine Sicherung der Aufzeichnungen
 - 「なあに？」 ist ein Spiel, bei dem das Kind ein Bild ansieht und das Wort laut ausspricht. Ein Erwachsener, der in der Nähe zuhört, tippt auf die Schaltfläche 「いえたね」, um zu vermerken, dass das Wort gesagt wurde (in den Anfangseinstellungen ausgeschaltet) Es gibt außerdem eine Antwortanzeige, die nur Erwachsene öffnen können, und eine Orientierung zum Beurteilen (z. B. zählt es, wenn der erste Laut stimmt)
 - 「おはなばたけ」 ist eine Landschaft, die mit der Anzahl der gesammelten Wörter wächst: Samen → Keimlinge → junge Blätter → Blumen → Bäume. Auch die Insekten werden mehr, und bei voller Blüte erscheint ein Regenbogen

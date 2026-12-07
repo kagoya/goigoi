@@ -4,7 +4,7 @@
 
 Permainan kata untuk anak usia dini yang dapat dimainkan di peramban, untuk menambah kosakata sambil bermain. **Sepenuhnya gratis, tanpa biaya.**
 
-Versi saat ini: **3.9**
+Versi saat ini: **4.0**
 
 **▶ Main: https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Versi saat ini: **3.9**
 - なぞりがき juga memiliki latihan「とくべつ」, untuk berlatih hanya karakter yang didaftarkan, seperti nama anak, secara berurutan. Karakter yang sudah ditulis akan tercatat (tanda 🌸 di tabel karakter dan layar catatan untuk orang dewasa「かけた もじの きろく」), dan pada「みほんなし」contoh huruf hanya ditampilkan sesaat sebelum menulis dari ingatan (jika berhasil, tercatat ⭐)
 - Penjelasan di halaman Pengaturan dapat dipilih dari 14 bahasa (bahasa Jepang, bahasa Jepang mudah dengan furigana, English, bahasa Tionghoa sederhana, bahasa Tionghoa tradisional, Português, Español, bahasa Vietnam, bahasa Thai, bahasa Korea, Français, Deutsch, Italiano, Bahasa Indonesia). Istilah dan kata di dalam permainan tetap dalam bahasa Jepang
 - Layar Pengaturan juga memiliki tombol untuk membuka katalog untuk orang dewasa (PDF) dalam bahasa yang dipilih
+- Pengaturan diatur dalam kelompok berdasarkan tujuan, dan daftar isi "Cari dari yang ingin dilakukan" di layar pertama membawa Anda langsung ke pengaturan yang dicari
 - Profil untuk saudara kandung, hingga 3 anak. Ada juga 保護者レポート, 「きろく」, dan cadangan catatan
 - 「なあに？」 adalah permainan di mana anak melihat gambar dan mengucapkan katanya dengan bersuara. Orang dewasa yang mendengarkan di dekatnya mengetuk tombol 「いえたね」 untuk mencatat bahwa kata itu telah diucapkan (nonaktif pada pengaturan awal) Ada juga tampilan jawaban yang hanya bisa dibuka orang dewasa, serta panduan untuk menilai (misalnya, cukup jika bunyi pertamanya cocok)
 - 「おはなばたけ」 adalah pemandangan yang tumbuh seiring jumlah kata yang dikumpulkan: biji → tunas → daun muda → bunga → pohon. Serangga pun semakin banyak, dan saat mekar penuh akan muncul pelangi

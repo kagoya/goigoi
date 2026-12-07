@@ -4,7 +4,7 @@
 
 Un gioco di parole per bambini piccoli, giocabile nel browser, per arricchire il vocabolario divertendosi. **Completamente gratuito, senza costi.**
 
-Versione attuale: **3.9**
+Versione attuale: **4.0**
 
 **▶ Gioca: https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Versione attuale: **3.9**
 - なぞりがき ha anche un esercizio «とくべつ», per esercitarsi solo con i caratteri registrati, come il nome del bambino, in ordine. I caratteri tracciati vengono registrati (simbolo 🌸 nella tabella dei caratteri e schermata di registro per adulti «かけた もじの きろく»), e in «みほんなし» il modello viene mostrato solo per un istante prima di scrivere a memoria (se ci si riesce, si registra ⭐)
 - Le spiegazioni nella pagina delle Impostazioni possono essere scelte tra 14 lingue (giapponese, giapponese facile con furigana, English, cinese semplificato, cinese tradizionale, Português, Español, vietnamita, tailandese, coreano, Français, Deutsch, Italiano, Bahasa Indonesia). I termini e le parole del gioco restano in giapponese
 - La schermata delle Impostazioni ha anche un pulsante che apre il catalogo per adulti (PDF) nella lingua selezionata
+- Le impostazioni sono organizzate in gruppi per scopo, e l'indice "Cerca in base a cosa vuoi fare" nella prima schermata porta direttamente all'impostazione desiderata
 - Profili per fratelli e sorelle, fino a 3 bambini. Ci sono anche il 保護者レポート, il 「きろく」 e il backup dei dati
 - 「なあに？」 è un gioco in cui il bambino guarda un'immagine e dice la parola ad alta voce. Un adulto che ascolta vicino tocca il pulsante 「いえたね」 per registrare che la parola è stata detta (è disattivato nelle impostazioni iniziali) C'è anche una visualizzazione della risposta che solo gli adulti possono aprire e una guida per valutare (ad esempio, va bene se il primo suono corrisponde)
 - 「おはなばたけ」 è un paesaggio che cresce con il numero di parole raccolte: semi → germogli → foglie giovani → fiori → alberi. Anche gli insetti aumentano, e alla piena fioritura appare un arcobaleno

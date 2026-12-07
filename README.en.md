@@ -4,7 +4,7 @@
 
 A word game for toddlers to enjoy growing their vocabulary, playable in a web browser. **Completely free — no charges.**
 
-Current version: **3.9**
+Current version: **4.0**
 
 **▶ Play: https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Current version: **3.9**
 - なぞりがき also offers a “とくべつ” (special) practice mode, for tracing only registered characters such as the child's name, in order. Characters the child has traced are recorded (a 🌸 mark in the character picker, and an adult record screen, かけた もじの きろく), and in みほんなし the model is shown only for a moment before writing from memory (a ⭐ is recorded on success)
 - The explanations on the Settings page are available in 14 languages (Japanese, Easy Japanese with furigana, English, Simplified Chinese, Traditional Chinese, Portuguese, Spanish, Vietnamese, Thai, Korean, French, German, Italian, Indonesian). In-game terms and words remain in Japanese
 - The Settings screen also has a button that opens the catalog for adults (PDF) in the language you selected
+- The settings are organized into groups by purpose, and the "Find by what you want to do" index on the first screen takes you straight to the setting you are looking for
 - Sibling profiles for up to 3 children. There is also a 保護者レポート, the 「きろく」, and backup of records
 - 「なあに？」 is an activity where the child looks at a picture and says the word out loud. A grown-up listening nearby taps the 「いえたね」 button to record that the word was said (it is off in the initial settings) There is also an answer display that only grown-ups can open, plus guidance for judging (for example, it counts if the first sound matches)
 - 「おはなばたけ」 is a scene that grows with the number of words collected: seeds → sprouts → young leaves → flowers → trees. More insects join along the way, and a rainbow appears when it is in full bloom

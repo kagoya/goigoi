@@ -4,7 +4,7 @@
 
 Một trò chơi từ vựng để trẻ nhỏ vừa chơi vừa mở rộng vốn từ, chơi được trên trình duyệt. **Hoàn toàn miễn phí, không thu phí.**
 
-Phiên bản hiện tại: **3.9**
+Phiên bản hiện tại: **4.0**
 
 **▶ Chơi: https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Phiên bản hiện tại: **3.9**
 - なぞりがき còn có chế độ luyện tập「とくべつ」, chỉ luyện các chữ đã đăng ký như tên của bé, theo đúng thứ tự. Các chữ đã viết được ghi lại (dấu 🌸 trong bảng chọn chữ và màn hình ghi chép cho người lớn「かけた もじの きろく」), và ở chế độ「みほんなし」, chữ mẫu chỉ hiện trong giây lát trước khi bé viết theo trí nhớ (viết được sẽ ghi ⭐)
 - Phần giải thích trên trang Cài đặt có 14 ngôn ngữ (tiếng Nhật, tiếng Nhật dễ hiểu kèm furigana, English, tiếng Trung giản thể, tiếng Trung phồn thể, Português, Español, Tiếng Việt, tiếng Thái, tiếng Hàn, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Indonesia). Các thuật ngữ và từ vựng trong trò chơi vẫn giữ nguyên tiếng Nhật
 - Màn hình Cài đặt cũng có nút mở danh mục cho người lớn (PDF) bằng ngôn ngữ đã chọn
+- Các cài đặt được sắp xếp thành các nhóm theo mục đích, và mục lục "Tìm theo việc bạn muốn làm" ở màn hình đầu tiên sẽ đưa bạn đến ngay cài đặt cần tìm
 - Hồ sơ cho tối đa 3 anh chị em. Ngoài ra còn có 保護者レポート, 「きろく」 và sao lưu bản ghi
 - 「なあに？」 là trò chơi nhìn hình và nói từ thành tiếng. Người lớn ngồi nghe bên cạnh chạm vào nút 「いえたね」 để ghi lại rằng trẻ đã nói được từ đó (mặc định tắt trong cài đặt ban đầu) Ngoài ra còn có phần hiển thị đáp án chỉ dành cho người lớn và hướng dẫn đánh giá (ví dụ, đúng âm đầu là được)
 - 「おはなばたけ」 là một khung cảnh lớn lên theo số từ đã thu thập: hạt giống → mầm → lá non → hoa → cây. Côn trùng cũng ngày càng nhiều, và khi nở rộ sẽ xuất hiện cầu vồng

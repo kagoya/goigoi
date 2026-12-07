@@ -4,7 +4,7 @@
 
 Un jeu de mots pour les tout-petits, à jouer dans le navigateur, pour enrichir leur vocabulaire en s'amusant. **Entièrement gratuit, sans aucun frais.**
 
-Version actuelle : **3.9**
+Version actuelle : **4.0**
 
 **▶ Jouer : https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Version actuelle : **3.9**
 - なぞりがき propose aussi un entraînement « とくべつ », pour s'exercer uniquement sur les caractères enregistrés, comme le prénom de l'enfant, dans l'ordre. Les caractères tracés sont enregistrés (marque 🌸 dans le tableau des caractères, et écran de suivi pour adultes « かけた もじの きろく »), et en mode « みほんなし », le modèle n'est montré qu'un instant avant d'écrire de mémoire (une ⭐ est enregistrée en cas de réussite)
 - Les explications de la page des Réglages peuvent être choisies parmi 14 langues (japonais, japonais facile avec furigana, English, chinois simplifié, chinois traditionnel, Português, Español, vietnamien, thaï, coréen, Français, Deutsch, Italiano, Bahasa Indonesia). Les termes et les mots du jeu restent en japonais
 - L'écran des Réglages a aussi un bouton qui ouvre le catalogue pour adultes (PDF) dans la langue choisie
+- Les réglages sont organisés en groupes par objectif, et l'index « Trouver par ce que vous voulez faire » sur le premier écran vous mène directement au réglage souhaité
 - Profils pour frères et sœurs, jusqu'à 3 enfants. Il y a aussi le 保護者レポート, le 「きろく」 et la sauvegarde des données
 - 「なあに？」 est un jeu où l'enfant regarde une image et dit le mot à voix haute. Un adulte qui écoute à côté appuie sur le bouton 「いえたね」 pour enregistrer que le mot a été dit (il est désactivé dans les réglages initiaux) Il y a aussi un affichage de la réponse que seuls les adultes peuvent ouvrir, et un repère pour évaluer (par exemple, c'est bon si le premier son correspond)
 - 「おはなばたけ」 est un paysage qui grandit avec le nombre de mots collectés : graines → pousses → jeunes feuilles → fleurs → arbres. Les insectes sont de plus en plus nombreux, et un arc-en-ciel apparaît à la pleine floraison

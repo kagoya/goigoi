@@ -4,7 +4,7 @@
 
 Um jogo de palavras para crianças pequenas ampliarem o vocabulário brincando, jogável no navegador. **Totalmente grátis, sem cobranças.**
 
-Versão atual: **3.9**
+Versão atual: **4.0**
 
 **▶ Jogar: https://kagoya.github.io/goigoi/**
 
@@ -36,6 +36,7 @@ Versão atual: **3.9**
 - O なぞりがき também tem a prática「とくべつ」, para treinar apenas os caracteres registrados, como o nome da criança, na ordem. Os caracteres traçados ficam registrados (marca 🌸 na tabela de caracteres e a tela de registro para adultos「かけた もじの きろく」), e no「みほんなし」o modelo é mostrado só por um instante antes de escrever de memória (ao conseguir, registra-se ⭐)
 - As explicações da página de Configurações estão disponíveis em 14 idiomas (japonês, japonês fácil com furigana, English, chinês simplificado, chinês tradicional, Português, Español, vietnamita, tailandês, coreano, francês, alemão, italiano, indonésio). Os termos e as palavras do jogo permanecem em japonês
 - A tela de Configurações também tem um botão que abre o catálogo para adultos (PDF) no idioma selecionado
+- As configurações estão organizadas em grupos por finalidade, e o índice "Encontre pelo que você quer fazer" na primeira tela leva direto à configuração desejada
 - Perfis para até 3 irmãos. Há também o 保護者レポート, o 「きろく」 e backup dos registros
 - 「なあに？」 é uma brincadeira em que a criança olha a imagem e diz a palavra em voz alta. Um adulto que estiver ouvindo por perto toca no botão 「いえたね」 para registrar que a palavra foi dita (vem desligada na configuração inicial) Há também uma exibição da resposta que só os adultos podem abrir e orientações para avaliar (por exemplo, vale se o primeiro som estiver certo)
 - 「おはなばたけ」 é um cenário que cresce conforme a quantidade de palavras coletadas: sementes → brotos → folhas jovens → flores → árvores. Cada vez mais insetos aparecem, e um arco-íris surge na floração completa
