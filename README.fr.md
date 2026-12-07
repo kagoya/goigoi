@@ -4,7 +4,7 @@
 
 Un jeu de mots pour les tout-petits, à jouer dans le navigateur, pour enrichir leur vocabulaire en s'amusant. **Entièrement gratuit, sans aucun frais.**
 
-Version actuelle : **3.8**
+Version actuelle : **3.9**
 
 **▶ Jouer : https://kagoya.github.io/goigoi/**
 
@@ -33,6 +33,7 @@ Version actuelle : **3.8**
 - Les mots qui se lisent de la même façon mais ont des sens différents (par exemple はな = 花 « fleur » et 鼻 « nez » ; たこ = タコ « poulpe » et 凧 « cerf-volant ») se distinguent par l'image et le kanji, et sont recueillis séparément dans le ずかん
 - L'image d'un mot peut être remplacée par une photo depuis les Réglages, dans 「言葉の絵を変える」 (la photo est automatiquement réduite et enregistrée ; elle est incluse dans les sauvegardes et peut être réinitialisée)
 - L'évaluation de なぞりがき peut être réglée individuellement dans les Réglages : nombre de traits, ordre des traits, direction, forme et forme exacte (choix possible aussi par les niveaux 1 à 5 ; le réglage initial équivaut au niveau 4)
+- なぞりがき propose aussi un entraînement « とくべつ », pour s'exercer uniquement sur les caractères enregistrés, comme le prénom de l'enfant, dans l'ordre. Les caractères tracés sont enregistrés (marque 🌸 dans le tableau des caractères, et écran de suivi pour adultes « かけた もじの きろく »), et en mode « みほんなし », le modèle n'est montré qu'un instant avant d'écrire de mémoire (une ⭐ est enregistrée en cas de réussite)
 - Les explications de la page des Réglages peuvent être choisies parmi 14 langues (japonais, japonais facile avec furigana, English, chinois simplifié, chinois traditionnel, Português, Español, vietnamien, thaï, coréen, Français, Deutsch, Italiano, Bahasa Indonesia). Les termes et les mots du jeu restent en japonais
 - L'écran des Réglages a aussi un bouton qui ouvre le catalogue pour adultes (PDF) dans la langue choisie
 - Profils pour frères et sœurs, jusqu'à 3 enfants. Il y a aussi le 保護者レポート, le 「きろく」 et la sauvegarde des données

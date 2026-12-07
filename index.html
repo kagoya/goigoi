@@ -1292,11 +1292,52 @@
         background: var(--card); font-weight: 800; font-size: 16px; box-shadow: var(--shadow);
       }
       .nazori-daku-row button.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      /* みほんなしの導き（重ね表示）: 合った画の見本は薄く、合わなかった画の見本はオレンジで太く出す。
+         子どもが書いた線（.drawn-stroke）はその上に残るので、オレンジは線のまわりにはみ出して見える */
+      #nazoriSvg .guide.free-guide { stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 5; opacity: 0.55 !important; }
+      #nazoriSvg .guide.free-guide-bad { stroke: #f07d00; stroke-width: 10; opacity: 1 !important; }
       #nazoriSvg .guide.retry { stroke: var(--accent); stroke-width: 10; opacity: 1 !important; animation: nazoriRetryPulse 0.7s ease-in-out infinite alternate; }
       @keyframes nazoriRetryPulse { from { stroke-opacity: 0.55; } to { stroke-opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { #nazoriSvg .guide.retry { animation: none; } }
       .nazori-step { text-align: center; font-weight: 800; font-size: 15px; color: var(--accent-text); margin-top: 10px; min-height: 1.4em; }
       .nazori-credit { text-align: center; font-size: 11.5px; color: var(--sub); margin: 14px auto 0; max-width: 620px; }
+      /* 書けた文字の印（🌸＝書けたことがある／⭐＝みほんなしで書けた）: マスの右上に小さく重ねる */
+      .nazori-col button, .nazori-grid button { position: relative; }
+      .nz-mark { position: absolute; top: 1px; right: 2px; font-size: 10px; line-height: 1; pointer-events: none; white-space: nowrap; }
+      /* ===== とくべつ練習（登録した文字列を大きく出す） ===== */
+      #nazoriViewTabs { margin-bottom: 8px; }
+      .nzsp-entry { max-width: 620px; margin: 0 auto 10px; }
+      .nzsp-label { font-size: 13px; font-weight: 800; color: var(--sub); letter-spacing: 0.06em; margin: 4px 2px 5px; text-align: left; }
+      .nzsp-chars { display: flex; gap: 6px; flex-wrap: wrap; }
+      .nzsp-chars button {
+        position: relative;
+        flex: 1 1 0; min-width: 44px; min-height: 58px; padding: 4px 0; border-radius: 14px;
+        border: 2px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+        font-size: clamp(24px, 7vw, 36px); font-weight: 800; color: var(--ink); line-height: 1.15;
+      }
+      .nzsp-chars button.on { border-color: #f5b301; outline: 3px solid color-mix(in srgb, #f5b301 45%, transparent); }
+      .nzsp-chars button.done { background: color-mix(in srgb, #ffd94d 55%, var(--card)); border-color: #f5b301; color: #5c4300; }
+      .nzsp-entry.complete .nzsp-chars button { background: #ffd94d; border-color: #f5b301; color: #5c4300; }
+      .nzsp-entry.complete .nzsp-label { color: #8a6100; }
+      :root.night .nzsp-entry.complete .nzsp-label { color: #ffd94d; }
+      /* みほんなしの操作ボタン（けす）: 判定はボタンではなく自動で行う */
+      #nazoriFreeBtns[hidden] { display: none; }
+      #nazoriSpecialBar[hidden] { display: none; }
+      #nazoriFreeBtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      /* ===== 大人用「かけた もじの きろく」 ===== */
+      .nzrec-cell {
+        min-height: 52px; padding: 3px 0 2px; border-radius: 10px; border: 2px solid var(--line);
+        background: var(--card); color: var(--ink); text-align: center; line-height: 1.1;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      }
+      .nzrec-cell .nzrec-ch { font-size: clamp(15px, 4.6vw, 23px); font-weight: 800; }
+      .nzrec-cell .nzrec-n { font-size: 10.5px; font-weight: 800; color: var(--sub); min-height: 1.1em; }
+      .nzrec-cell.lv1 { background: color-mix(in srgb, #ffd94d 30%, var(--card)); border-color: color-mix(in srgb, #f5b301 45%, var(--line)); }
+      .nzrec-cell.lv2 { background: color-mix(in srgb, #ffd94d 55%, var(--card)); border-color: #f5b301; }
+      .nzrec-cell.lv3 { background: #ffd94d; border-color: #f5b301; color: #5c4300; }
+      .nzrec-cell.lv3 .nzrec-n { color: #5c4300; }
+      .nzrec-cell.free { border-color: #d99a00; box-shadow: inset 0 0 0 2px #ffd94d, var(--shadow); }
+      .nzrec-num-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 7px; max-width: 620px; margin: 0 auto; }
       /* なぞる場所への移動: 一覧で文字を選ぶと見出しまで自動スクロールし、
          なぞり終わったあとは下の3ボタンで 前後移動／一覧へ戻れるようにする。
          前後の移動ではスクロールしないので、なぞる場所から画面は動かない。 */
@@ -1914,6 +1955,12 @@
         <div id="nazoriJudgeList"></div>
       </div>
       <div class="adult-card">
+        <h2 data-i18n="nzRecTitle">かけた もじの きろく</h2>
+        <p class="adult-note" data-i18n="nzRecCardNote">なぞりがきで書き終えた文字を、プロフィールごとに記録しています。どの文字が書けるようになったかを、五十音表の形で確認できます。見本なしで書けた文字は金色で区別します。</p>
+        <button id="openNazoriPage" class="adult-nav-btn" type="button"><span data-i18n="openNazori">かけた もじの きろくを見る</span><span class="chev" aria-hidden="true">›</span></button>
+        <p id="nazoriSummary" class="adult-note adult-nav-summary"></p>
+      </div>
+      <div class="adult-card">
         <h2 data-i18n="rateTitle">読み上げの速さ</h2>
         <p class="adult-note" data-i18n="rateNote">声の読み上げの速さを選べます。カードの言葉、文、まねっこのお手本、おやすみ前の振り返り再生のすべてに反映されます。</p>
         <div class="seg" role="group" aria-label="読み上げの速さ">
@@ -1978,6 +2025,17 @@
         <p class="adult-note" data-i18n="profNote">子どもを最大3人まで登録でき、集めた言葉・お気に入り・シール・スタンプ・ミッションの進み具合などの記録を、子どもごとに分けて保存します。切り替えはこの画面からだけ行えます。言葉の数・文字の表示などの設定は全員共通です。名前は空欄でも使えます。ご自身が学習者の場合は、プロフィールは1つのままでかまいません。</p>
         <div id="profileList"></div>
         <button id="profileAddBtn" class="adult-btn" type="button" data-i18n="profAdd">＋ 子どもを追加する</button>
+        <p class="report-h" data-i18n="nzSpTitle">なぞりがきの「とくべつ」練習の登録</p>
+        <p class="adult-note" data-i18n="nzSpNote">今選んでいるプロフィールの子が、なぞりがきで重点的に練習する文字列を登録できます。「なまえ」と「すきな ことば」を各1つまで、かな文字（ひらがな・カタカナ・数字）で入力してください。登録すると、なぞりがきの画面に「⭐ とくべつ」が出て、その文字列の文字だけを順番に練習できます。なぞりがきで書けない文字（漢字など）が混ざっていた場合は、その文字を除いて登録し、除いた文字をお知らせします。小さい文字（ゃ・ゅ・ょ・っ など）も書けないため除かれます。カタカナは、文字の設定が「ひらがなだけ」のときでも、とくべつ練習では練習できます。空欄にして登録すると、登録が消えて「⭐ とくべつ」は出なくなります。登録はプロフィールごとに保存され、バックアップにも含まれます。</p>
+        <p id="nzSpProfileLine" class="adult-now"></p>
+        <div class="custom-form">
+          <label for="nzSpName" data-i18n="nzSpNameLbl">なまえ（かな）</label>
+          <input id="nzSpName" type="text" placeholder="例：さくら" autocomplete="off" data-i18n-ph="nzSpNamePh" />
+          <label for="nzSpWord" data-i18n="nzSpWordLbl">すきな ことば（かな）</label>
+          <input id="nzSpWord" type="text" placeholder="例：でんしゃ" autocomplete="off" data-i18n-ph="nzSpWordPh" />
+          <button id="nzSpSaveBtn" class="custom-add-btn" type="button" data-i18n="nzSpSave">とくべつ練習を登録する</button>
+          <p id="nzSpMsg" class="custom-msg" aria-live="polite"></p>
+        </div>
       </div>
       <div class="adult-card">
         <h2 data-i18n="customTitle">うちの子の言葉</h2>
@@ -2038,7 +2096,7 @@
         <p class="adult-note" data-i18n="about2">言葉のカードをタップすると、その言葉が声で読み上げられ、関係のある言葉が周りに並びます。気になる言葉を次々とたどっていくうちに、知っている言葉が少しずつ増えていきます。</p>
         <p class="adult-note" data-i18n="about3">クイズで別の答えを選んでも失敗にはせず、正解を一緒に確認して褒める作りです。競争もありません。言葉を見つけてずかんに集める楽しさの中で、自分のペースで遊べます。出てくる言葉は、日常生活でよく使うものを中心に出るよう調整しています。上の設定で、言葉の数や文字の表示を、使う人に合わせて変えられます。</p>
         <p class="credit-line" data-i18n="creditAuthor">作者： @kagoya</p>
-        <p class="credit-line">バージョン 3.8</p>
+        <p class="credit-line">バージョン 3.9</p>
         <p class="credit-line" data-i18n="creditKanji">書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）</p>
         <p class="credit-line" data-i18n="creditSfx">効果音（おととことば）：CC0の録音素材（Freesound等）</p>
         <p class="adult-note"><span data-i18n="licensePre">このゲームは、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）で公開しています。作者名を表示すれば、複製や再配布、改変もできます。ライセンスの内容は</span><a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener" data-i18n="licenseLink">クリエイティブ・コモンズのページ</a><span data-i18n="licensePost">で確認できます。</span></p>
@@ -2167,6 +2225,23 @@
           <p id="manageCountLine" class="adult-note"></p>
           <div id="manageList"></div>
           <p id="manageMsg" class="custom-msg" aria-live="polite"></p>
+        </div>
+      </div>
+      <div id="adultNazoriView" hidden>
+        <div class="adult-subhead">
+          <button id="backFromNazori" class="adult-back-btn" type="button" data-i18n="backSettings">← 設定に戻る</button>
+          <h2 data-i18n="nzRecTitle">かけた もじの きろく</h2>
+        </div>
+        <div class="adult-card">
+          <p class="adult-note" data-i18n="nzRecNote">今選んでいるプロフィールが、なぞりがきで書き終えた文字の一覧です（通常の練習と「とくべつ」練習の両方を含みます）。書けた文字には色が付き、回数が多いほど濃くなります。文字の下の「×○」が書けた回数です。見本（下書き）を見ずに書く「みほんなし」で書けた文字は、金色のふちと⭐で区別しています。記録はプロフィールごとに保存され、バックアップにも含まれます。</p>
+          <p id="nzRecProfileLine" class="adult-now"></p>
+          <div class="nazori-tabs" role="group" aria-label="ひらがなと カタカナと すうじの きりかえ">
+            <button id="nzRecTabHira" type="button" class="on" aria-pressed="true">あ ひらがな</button>
+            <button id="nzRecTabKata" type="button" aria-pressed="false">ア カタカナ</button>
+            <button id="nzRecTabNum" type="button" aria-pressed="false">1 すうじ</button>
+          </div>
+          <div id="nzRecBody"></div>
+          <p id="nzRecCountLine" class="adult-note"></p>
         </div>
       </div>
       <div id="adultExcludeView" hidden>
@@ -2382,12 +2457,17 @@
         <button id="nazoriClose" class="play-close" type="button">🏠 ホームへ もどる</button>
       </div>
       <div class="play-stage">
+        <div id="nazoriViewTabs" class="nazori-tabs" role="group" aria-label="もじの えらびかた" hidden>
+          <button id="nazoriViewList" type="button" class="on" aria-pressed="true">あ ごじゅうおんひょう</button>
+          <button id="nazoriViewSpecial" type="button" aria-pressed="false">⭐ とくべつ</button>
+        </div>
         <div id="nazoriTabs" class="nazori-tabs" role="group" aria-label="ひらがなと カタカナと すうじの きりかえ">
           <button id="nazoriTabHira" type="button" class="on" aria-pressed="true">あ ひらがな</button>
           <button id="nazoriTabKata" type="button" aria-pressed="false" hidden>ア カタカナ</button>
           <button id="nazoriTabNum" type="button" aria-pressed="false">1 すうじ</button>
         </div>
         <div id="nazoriChars"></div>
+        <div id="nazoriSpecialBar" hidden></div>
         <div class="nazori-daku-row" id="nazoriDakuRow">
           <button id="nazoriDakuBtn" type="button" aria-pressed="false">゛ だくてん</button>
         </div>
@@ -2410,7 +2490,11 @@
         <div class="play-btns">
           <button id="nazoriHearBtn" type="button">🔊 きく</button>
           <button id="nazoriDemoBtn" type="button">▶ おてほん</button>
+          <button id="nazoriFreeBtn" type="button" aria-pressed="false">🙈 みほんなし</button>
           <button id="nazoriResetBtn" type="button">🔄 もういちど</button>
+        </div>
+        <div class="play-btns" id="nazoriFreeBtns" hidden>
+          <button id="nazoriFreeClear" type="button">けす</button>
         </div>
       </div>
       <p class="bed-note">ばんごうの じゅんばんに、ゆびで おてほんの せんを なぞってね。すこし ずれても だいじょうぶ。おてほんから おおきく はなれた ときは、もういちど なぞってね。さいごまで なぞれたら はなまるだよ。</p>
@@ -2716,6 +2800,23 @@
         d_nzNoteShape: "線の形がお手本に近いかを見ます。お手本の線から大きく外れたり、途中で終わったりしたときに案内します。",
         d_nzNoteExact: "オンにすると、「形」の緩い判定の代わりに、線の形をお手本と細かく照合します（書き始め・書き終わりの位置も見ます）。",
         d_nzAriaOff: "{label}の判定をオフにする", d_nzAriaOn: "{label}の判定をオンにする",
+        nzSpTitle: "なぞりがきの「とくべつ」練習の登録",
+        nzSpNote: "今選んでいるプロフィールの子が、なぞりがきで重点的に練習する文字列を登録できます。「なまえ」と「すきな ことば」を各1つまで、かな文字（ひらがな・カタカナ・数字）で入力してください。登録すると、なぞりがきの画面に「⭐ とくべつ」が出て、その文字列の文字だけを順番に練習できます。なぞりがきで書けない文字（漢字など）が混ざっていた場合は、その文字を除いて登録し、除いた文字をお知らせします。小さい文字（ゃ・ゅ・ょ・っ など）も書けないため除かれます。カタカナは、文字の設定が「ひらがなだけ」のときでも、とくべつ練習では練習できます。空欄にして登録すると、登録が消えて「⭐ とくべつ」は出なくなります。登録はプロフィールごとに保存され、バックアップにも含まれます。",
+        nzSpNameLbl: "なまえ（かな）", nzSpWordLbl: "すきな ことば（かな）",
+        nzSpNamePh: "例：さくら", nzSpWordPh: "例：でんしゃ",
+        nzSpSave: "とくべつ練習を登録する",
+        d_nzSpSaved: "登録しました。なぞりがきの画面に「⭐ とくべつ」が出ます。",
+        d_nzSpSavedDrop: "登録しました。「{chars}」は なぞりがきで書けない文字なので、登録から除きました。",
+        d_nzSpCleared: "登録を消しました。なぞりがきの「⭐ とくべつ」は出なくなります。",
+        d_nzSpTooLong: "登録しました。長さは10文字までなので、11文字目以降は除きました。",
+        nzRecTitle: "かけた もじの きろく",
+        nzRecCardNote: "なぞりがきで書き終えた文字を、プロフィールごとに記録しています。どの文字が書けるようになったかを、五十音表の形で確認できます。見本なしで書けた文字は金色で区別します。",
+        openNazori: "かけた もじの きろくを見る",
+        nzRecNote: "今選んでいるプロフィールが、なぞりがきで書き終えた文字の一覧です（通常の練習と「とくべつ」練習の両方を含みます）。書けた文字には色が付き、回数が多いほど濃くなります。文字の下の「×○」が書けた回数です。見本（下書き）を見ずに書く「みほんなし」で書けた文字は、金色のふちと⭐で区別しています。記録はプロフィールごとに保存され、バックアップにも含まれます。",
+        d_nzRecSummary: "書けた文字は {n} 文字です",
+        d_nzRecSummaryNone: "まだ記録はありません",
+        d_nzRecCount: "この表で書けた文字：{n} 文字（みほんなしで書けた文字：{f} 文字）",
+        d_nzRecLast: "最後に書けた日：{date}",
         d_voiceNone: "この環境では読み上げの声が使えません。",
         d_voiceLoading: "日本語の声がまだ読み込めていません。少し待ってから開き直すと表示されることがあります。",
         d_voiceSingle: "この端末で使える日本語の声は1つだけです（{name}）。選べる声が増えると、ここで切り替えられます。",
@@ -4870,6 +4971,23 @@
         d_nzNoteDir: "線の 書き始めから 書き終わりへの 向きが、お手本と 合っているかを 見ます。反対の 向きに 書いた ときに あんない します。",
         d_nzNoteShape: "線の 形が お手本に 近いかを 見ます。お手本の 線から 大きく はずれたり、とちゅうで 終わったりした ときに あんない します。",
         d_nzNoteExact: "オンにすると、「形」の ゆるい はんていの かわりに、線の 形を お手本と 細かく 見くらべます（書き始め・書き終わりの 場所も 見ます）。",
+        nzSpTitle: "なぞりがきの「とくべつ」れんしゅうの とうろく",
+        nzSpNote: "今 えらんでいる プロフィールの 子が、なぞりがきで たくさん れんしゅうする 文字の ならびを とうろくできます。「なまえ」と「すきな ことば」を 1つずつまで、かな文字（ひらがな・カタカナ・すうじ）で 書いて ください。とうろくすると、なぞりがきの 画面に「⭐ とくべつ」が 出て、その 文字の ならびの 文字だけを じゅんばんに れんしゅうできます。なぞりがきで 書けない 文字（漢字など）が 入っていた ときは、その 文字を のぞいて とうろくし、のぞいた 文字を お知らせします。小さい 文字（ゃ・ゅ・ょ・っ など）も 書けないので のぞかれます。カタカナは、文字の せっていが「ひらがなだけ」の ときでも、とくべつ れんしゅうでは れんしゅうできます。空っぽにして とうろくすると、とうろくが 消えて「⭐ とくべつ」は 出なくなります。とうろくは プロフィールごとに ほぞんされ、バックアップにも 入ります。",
+        nzSpNameLbl: "なまえ（かな）", nzSpWordLbl: "すきな ことば（かな）",
+        nzSpNamePh: "れい：さくら", nzSpWordPh: "れい：でんしゃ",
+        nzSpSave: "とくべつ れんしゅうを とうろくする",
+        d_nzSpSaved: "とうろくしました。なぞりがきの 画面に「⭐ とくべつ」が 出ます。",
+        d_nzSpSavedDrop: "とうろくしました。「{chars}」は なぞりがきで 書けない 文字なので、とうろくから のぞきました。",
+        d_nzSpCleared: "とうろくを 消しました。なぞりがきの「⭐ とくべつ」は 出なくなります。",
+        d_nzSpTooLong: "とうろくしました。長さは 10文字までなので、11文字目からは のぞきました。",
+        nzRecTitle: "かけた もじの きろく",
+        nzRecCardNote: "なぞりがきで 書き終えた 文字を、プロフィールごとに きろくしています。どの 文字が 書けるように なったかを、五十音表の 形で 見られます。見本なしで 書けた 文字は 金色で 分かります。",
+        openNazori: "かけた もじの きろくを 見る",
+        nzRecNote: "今 えらんでいる プロフィールが、なぞりがきで 書き終えた 文字の 一覧です（ふつうの れんしゅうと「とくべつ」れんしゅうの 両方を 入れて）。書けた 文字には 色が 付き、回数が 多いほど 濃くなります。文字の 下の「×○」が 書けた 回数です。見本（下書き）を 見ないで 書く「みほんなし」で 書けた 文字は、金色の ふちと⭐で 分かります。きろくは プロフィールごとに ほぞんされ、バックアップにも 入ります。",
+        d_nzRecSummary: "書けた 文字は {n} 文字です",
+        d_nzRecSummaryNone: "まだ きろくは ありません",
+        d_nzRecCount: "この 表で 書けた 文字：{n} 文字（みほんなしで 書けた 文字：{f} 文字）",
+        d_nzRecLast: "さいごに 書けた 日：{date}",
         d_nzAriaOff: "{label}の はんていを オフにする",
         d_nzAriaOn: "{label}の はんていを オンにする",
         d_voiceNone: "ここでは 読み上げの 声が 使えません。",
@@ -5915,6 +6033,14 @@
         furiganaOff: "ふりがな オフ", furiganaOn: "ふりがな オン",
         catLabelOff: "<ruby>分野名<rt>ぶんやめい</rt></ruby> オフ", catLabelOn: "<ruby>分野名<rt>ぶんやめい</rt></ruby> オン",
         nzTitle: "なぞりがきの <ruby>判定<rt>はんてい</rt></ruby>",
+        nzSpTitle: "なぞりがきの「とくべつ」<ruby>練習<rt>れんしゅう</rt></ruby>の <ruby>登録<rt>とうろく</rt></ruby>",
+        nzSpNote: "今 えらんでいる プロフィールの 子が、なぞりがきで たくさん れんしゅうする 文字の ならびを とうろくできます。「なまえ」と「すきな ことば」を 1つずつまで、かな文字（ひらがな・カタカナ・すうじ）で 書いて ください。とうろくすると、なぞりがきの 画面に「⭐ とくべつ」が 出て、その 文字の ならびの 文字だけを じゅんばんに れんしゅうできます。なぞりがきで 書けない 文字（漢字など）が 入っていた ときは、その 文字を のぞいて とうろくし、のぞいた 文字を お知らせします。小さい 文字（ゃ・ゅ・ょ・っ など）も 書けないので のぞかれます。カタカナは、文字の せっていが「ひらがなだけ」の ときでも、とくべつ れんしゅうでは れんしゅうできます。空っぽにして とうろくすると、とうろくが 消えて「⭐ とくべつ」は 出なくなります。とうろくは プロフィールごとに ほぞんされ、バックアップにも 入ります。",
+        nzSpNameLbl: "なまえ（かな）", nzSpWordLbl: "すきな ことば（かな）",
+        nzSpSave: "とくべつ れんしゅうを とうろくする",
+        nzRecTitle: "かけた もじの きろく",
+        nzRecCardNote: "なぞりがきで 書き終えた 文字を、プロフィールごとに きろくしています。どの 文字が 書けるように なったかを、五十音表の 形で 見られます。見本なしで 書けた 文字は 金色で 分かります。",
+        openNazori: "かけた もじの きろくを 見る",
+        nzRecNote: "今 えらんでいる プロフィールが、なぞりがきで 書き終えた 文字の 一覧です（ふつうの れんしゅうと「とくべつ」れんしゅうの 両方を 入れて）。書けた 文字には 色が 付き、回数が 多いほど 濃くなります。文字の 下の「×○」が 書けた 回数です。見本（下書き）を 見ないで 書く「みほんなし」で 書けた 文字は、金色の ふちと⭐で 分かります。きろくは プロフィールごとに ほぞんされ、バックアップにも 入ります。",
         lv1: "レベル1", lv2: "レベル2", lv3: "レベル3", lv4: "レベル4", lv5: "レベル5",
         rateTitle: "<ruby>読<rt>よ</rt></ruby>み<ruby>上<rt>あ</rt></ruby>げの <ruby>速<rt>はや</rt></ruby>さ",
         rateSlow: "ゆっくり", rateNormal: "<ruby>普通<rt>ふつう</rt></ruby>", rateFast: "<ruby>速<rt>はや</rt></ruby>い",
@@ -7692,6 +7818,58 @@
       var stampLog = {};        /* もらったスタンプ: スタンプのキー → もらった日 "年-月-日"（プロフィールごと）。コンプリートのスタンプ（🏅👑🏆）とは別に、「はじめて」系と集めた数の節目を記録する。定義と付与の処理は「お祝い」の節（STAMP_DEFS・awardStamp・syncDerivedStamps） */
       var playDays = {};        /* 遊んだ日: "年-月-日" → 1（プロフィールごと）。連続日数スタンプ（3日・7日）と通算日数スタンプ（10・30・90・180・360日）の判定に使う。一度記録した日は消さず、もらったスタンプも間が空いても消えない */
       var achv = { nz: [], hp: [] };   /* 達成系スタンプの進み具合（プロフィールごと）: nz=なぞり終えたひらがな（文字の配列）、hp=クイズでペアにできたはんたい言葉（"読み|読み" の配列） */
+      /* ===== なぞりがきの拡張（とくべつ練習・書けた文字の記録・みほんなし） =====
+         nazoriRec: なぞり終えた文字の記録（通常・とくべつの両方）: 文字 → {n: 回数, d: 最後に書けた日 "年-月-日"}（プロフィールごと）
+         nazoriFree: みほんなしで書けた文字の記録（nazoriRec とは別の記録）: 文字 → {n, d}（プロフィールごと）
+         nazoriSpecial: とくべつ練習の登録文字列 {name, word}（プロフィールごと）。
+           登録できるのは書き順データにある文字（ひらがな・カタカナ・数字）だけ */
+      var nazoriRec = {};
+      var nazoriFree = {};
+      var nazoriSpecial = { name: "", word: "" };
+      function nazoriTraceable(c) {
+        return typeof c === "string" && c.length === 1 &&
+          !!((window.TRACE_DATA || {})[c] || (window.TRACE_KATA || {})[c] || (window.TRACE_NUMBERS || {})[c]);
+      }
+      /* 書けた記録の復元用: 形の正しい文字・回数・日付だけを取り出す */
+      function sanitizeNzMap(src) {
+        var out = {};
+        if (!src || typeof src !== "object" || Array.isArray(src)) return out;
+        Object.keys(src).forEach(function (c) {
+          var v = src[c];
+          if (!nazoriTraceable(c) || !v || typeof v !== "object") return;
+          if (typeof v.n !== "number" || !isFinite(v.n) || v.n < 1) return;
+          if (typeof v.d !== "string" || !/^\d{4}-\d{1,2}-\d{1,2}$/.test(v.d)) return;
+          out[c] = { n: Math.floor(v.n), d: v.d };
+        });
+        return out;
+      }
+      /* とくべつ練習の登録文字列を整える: 書ける文字だけを残し（最大10文字）、
+         除いた文字の一覧を dropped に返す */
+      function sanitizeNzString(str) {
+        var kept = "", dropped = [];
+        if (typeof str !== "string") return { text: "", dropped: dropped, tooLong: false };
+        var norm = str;
+        try { norm = str.normalize("NFC"); } catch (eNorm) { /* 正規化できない環境ではそのまま使う */ }
+        var chars = norm.replace(/\s+/g, "").split("");
+        var tooLong = false;
+        chars.forEach(function (c) {
+          if (nazoriTraceable(c)) {
+            if (kept.length < 10) kept += c; else tooLong = true;
+          } else if (dropped.indexOf(c) < 0) dropped.push(c);
+        });
+        return { text: kept, dropped: dropped, tooLong: tooLong };
+      }
+      function sanitizeNzSpecial(src) {
+        var out = { name: "", word: "" };
+        if (!src || typeof src !== "object" || Array.isArray(src)) return out;
+        out.name = sanitizeNzString(src.name).text;
+        out.word = sanitizeNzString(src.word).text;
+        return out;
+      }
+      function nazoriTodayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      }
       var profilesData = [];
       var profileNames = [""];
       var activeProfile = 0;
@@ -7912,6 +8090,9 @@
           stamps: (typeof stampLog !== "undefined" && stampLog) ? stampLog : {},
           playDays: (typeof playDays !== "undefined" && playDays) ? playDays : {},
           achv: (typeof achv !== "undefined" && achv) ? achv : { nz: [], hp: [] },
+          nzRec: (typeof nazoriRec !== "undefined" && nazoriRec) ? nazoriRec : {},
+          nzFree: (typeof nazoriFree !== "undefined" && nazoriFree) ? nazoriFree : {},
+          nzSpecial: (typeof nazoriSpecial !== "undefined" && nazoriSpecial) ? nazoriSpecial : { name: "", word: "" },
           picks: (typeof favPicks !== "undefined" && favPicks) ? favPicks : {},
           playCounts: (typeof playCounts !== "undefined" && playCounts) ? playCounts : {},
           depth: (typeof depthSig !== "undefined" && depthSig) ? depthSig : {}
@@ -8441,6 +8622,7 @@
       var adultExcludeView = document.getElementById("adultExcludeView");
       var adultPhotoView = document.getElementById("adultPhotoView");
       var adultManageView = document.getElementById("adultManageView");
+      var adultNazoriView = document.getElementById("adultNazoriView");
       function updateAdultSummaries() {
         var fs = document.getElementById("featureSummary");
         if (fs) {
@@ -8454,6 +8636,9 @@
         if (ps) { var pn = Object.keys(wordPhotos).length; ps.textContent = pn ? ST("d_photoSummary", { n: pn }) : ST("d_photoSummaryNone"); }
         var ms = document.getElementById("manageSummary");
         if (ms) ms.textContent = collected.length ? ST("d_manageSummary", { n: fmt(collected.length) }) : ST("d_manageSummaryNone");
+        var ns = document.getElementById("nazoriSummary");
+        if (ns) { var nn = (typeof nazoriRec !== "undefined" && nazoriRec) ? Object.keys(nazoriRec).length : 0; ns.textContent = nn ? ST("d_nzRecSummary", { n: fmt(nn) }) : ST("d_nzRecSummaryNone"); }
+        if (typeof renderNzSpecialUI === "function") renderNzSpecialUI();
         if (typeof updateExcludeSummary === "function") updateExcludeSummary();
       }
       function showAdultView(name) {
@@ -8463,6 +8648,8 @@
         if (adultExcludeView) adultExcludeView.hidden = name !== "exclude";
         if (adultPhotoView) adultPhotoView.hidden = name !== "photo";
         if (adultManageView) adultManageView.hidden = name !== "manage";
+        if (adultNazoriView) adultNazoriView.hidden = name !== "nazori";
+        if (name === "nazori" && typeof renderNazoriRecord === "function") renderNazoriRecord();
         if (name === "feature" && typeof renderFeatureToggles === "function") renderFeatureToggles();
         if (name === "custom" && typeof renderCustomUI === "function") renderCustomUI();
         if (name === "exclude" && typeof renderExcludeUI === "function") renderExcludeUI();
@@ -8491,6 +8678,10 @@
       if (openManagePageBtn) openManagePageBtn.addEventListener("click", function () { showAdultView("manage"); });
       var backFromManageBtn = document.getElementById("backFromManage");
       if (backFromManageBtn) backFromManageBtn.addEventListener("click", function () { showAdultView("main"); });
+      var openNazoriPageBtn = document.getElementById("openNazoriPage");
+      if (openNazoriPageBtn) openNazoriPageBtn.addEventListener("click", function () { showAdultView("nazori"); });
+      var backFromNazoriBtn = document.getElementById("backFromNazori");
+      if (backFromNazoriBtn) backFromNazoriBtn.addEventListener("click", function () { showAdultView("main"); });
       document.getElementById("adultBtn").addEventListener("click", function () { showAdultView("main"); });
       document.getElementById("adultClose").addEventListener("click", function () { showAdultView("main"); });
       updateAdultSummaries();
@@ -12493,6 +12684,10 @@
             if (typeof k2 === "string" && k2.indexOf("|") > 0 && achv.hp.indexOf(k2) < 0) achv.hp.push(k2);
           });
         }
+        /* なぞりがきの記録（書けた文字・みほんなし）と、とくべつ練習の登録 */
+        nazoriRec = sanitizeNzMap(rec.nzRec);
+        nazoriFree = sanitizeNzMap(rec.nzFree);
+        nazoriSpecial = sanitizeNzSpecial(rec.nzSpecial);
         syncDerivedStamps(true);
         favPicks = {};
         if (rec.picks && typeof rec.picks === "object" && !Array.isArray(rec.picks)) {
@@ -12589,12 +12784,16 @@
         }
         var addBtn = document.getElementById("profileAddBtn");
         if (addBtn) addBtn.style.display = count >= 3 ? "none" : "";
+        if (typeof renderNzSpecialUI === "function") renderNzSpecialUI();
       }
       function switchProfile(idx) {
         if (idx === activeProfile) return;
         saveState();   /* いまの子の記録をその子の枠へ詰めてから切り替える */
         activeProfile = idx;
         loadProfileIntoState(profilesData[idx]);
+        /* とくべつのセッション印は前の子のものなので消す（色付けは切り替え先の
+           保存済み記録から出し直すので、戻ってきたときも「できた」のままになる） */
+        if (typeof nazoriSpecialDone !== "undefined") nazoriSpecialDone = {};
         if (quizMode) setQuiz(false);
         render();
         renderToday();
@@ -12764,6 +12963,10 @@
             if (typeof k2 === "string" && k2.indexOf("|") > 0 && achv.hp.indexOf(k2) < 0) achv.hp.push(k2);
           });
         }
+        /* なぞりがきの記録（書けた文字・みほんなし）と、とくべつ練習の登録 */
+        nazoriRec = sanitizeNzMap(loadedSave.nzRec);
+        nazoriFree = sanitizeNzMap(loadedSave.nzFree);
+        nazoriSpecial = sanitizeNzSpecial(loadedSave.nzSpecial);
         /* 「どっちが すき？」の選択記録 */
         favPicks = {};
         if (loadedSave.picks && typeof loadedSave.picks === "object" && !Array.isArray(loadedSave.picks)) {
@@ -13759,15 +13962,61 @@
       var nazoriLen = 0;
       var nazoriAnim = null;
       var nazoriExampleCache = {};
+      /* ===== とくべつ練習・みほんなしの状態 =====
+         nazoriView: "list"=ごじゅうおんひょうから選ぶ通常表示 /
+                     "special"=登録した文字列（なまえ・すきな ことば）だけを順に練習する表示。
+                     登録が無いプロフィールでは "special" にしない（切り替え自体を出さない）。
+         nazoriSpPos: とくべつ表示での現在位置（連結した文字列の中の何文字目か）。
+         nazoriSpecialDone: この回に なぞり終えた（または みほんなしで書けた）とくべつの位置。
+         nazoriFreeMode: みほんなし挑戦中か。nazoriFreeStrokes は書いた線（点の配列の配列）。
+         nazoriFreeTimer: みほんなしの自動判定／案内タイマー（書き終わって止まったら判定する）。
+         nazoriFreePreview: みほんなし開始直後、見本の字形だけを一瞬見せている間は true。
+         その間は書けず、タップすると見本が消えて書けるようになる。
+         nazoriFreeGuideActive: 画数は合ったが字形が合わなかったときに、書いた線へ
+         見本を重ねて見せている間は true。その間は書けない。
+         nazoriFreeRetryUsed: その文字で導きつきの書き直しを既に1回使ったか。
+         文字が変わるか成功したらリセットする（nazoriFreeRetryChar で文字の変化を見る）。 */
+      var nazoriView = "list";
+      var nazoriSpPos = 0;
+      var nazoriSpecialDone = {};
+      var nazoriFreeMode = false;
+      var nazoriFreeStrokes = [];
+      var nazoriFreeTimer = null;
+      var nazoriFreePreview = false;
+      var nazoriFreePreviewTimer = null;
+      var nazoriFreeGuideActive = false;
+      var nazoriFreeGuideTimer = null;
+      var nazoriFreeGuideBad = [];
+      var nazoriFreeRetryUsed = false;
+      var nazoriFreeRetryChar = null;
+      function nazoriScriptOf(c) {
+        if ((window.TRACE_NUMBERS || {})[c]) return "num";
+        if ((window.TRACE_KATA || {})[c]) return "kata";
+        return "hira";
+      }
+      /* いま対象にしている文字の文字種。とくべつ表示では文字ごとに違うため、
+         表示中は nazoriMode ではなく文字そのものから決める（カタカナは文字設定が
+         「ひらがなだけ」でも、とくべつでは練習できる） */
+      function nazoriEffScript() {
+        return nazoriView === "special" ? nazoriScriptOf(nazoriChar) : nazoriMode;
+      }
+      function nazoriHasSpecial() {
+        return !!((nazoriSpecial.name || "") + (nazoriSpecial.word || ""));
+      }
+      function nazoriSpecialSeq() {
+        return ((nazoriSpecial.name || "") + (nazoriSpecial.word || "")).split("");
+      }
       function nazoriSeq() {
+        if (nazoriView === "special") return nazoriSpecialSeq();
         if (nazoriMode === "num") return NAZORI_NUMS;
         var out = [];
         nazoriCurrentCols().forEach(function (col) { col.forEach(function (c) { if (c) out.push(c); }); });
         return out;
       }
       function nazoriStrokesOf(c) {
-        if (nazoriMode === "num") return (window.TRACE_NUMBERS || {})[c] || [];
-        if (nazoriMode === "kata") return (window.TRACE_KATA || {})[c] || [];
+        var sc = nazoriView === "special" ? nazoriScriptOf(c) : nazoriMode;
+        if (sc === "num") return (window.TRACE_NUMBERS || {})[c] || [];
+        if (sc === "kata") return (window.TRACE_KATA || {})[c] || [];
         return (window.TRACE_DATA || {})[c] || [];
       }
       function nazoriKataAllowed() { return typeof mode !== "undefined" && mode === "mix"; }
@@ -13829,11 +14078,116 @@
         var d = document.getElementById("nazoriDemo");
         d.style.display = "none"; d.setAttribute("d", "");
       }
+      /* 切り替え（ごじゅうおんひょう／とくべつ）の出し分けを今の登録に合わせる。
+         登録が無いプロフィールでは切り替え自体を出さず、通常表示だけにする */
+      function nazoriSyncViewUI() {
+        var has = nazoriHasSpecial();
+        if (nazoriView === "special" && !has) nazoriView = "list";
+        var vt = document.getElementById("nazoriViewTabs");
+        if (vt) vt.hidden = !has;
+        var vl = document.getElementById("nazoriViewList"), vs = document.getElementById("nazoriViewSpecial");
+        if (vl && vs) {
+          vl.classList.toggle("on", nazoriView === "list");
+          vl.setAttribute("aria-pressed", nazoriView === "list" ? "true" : "false");
+          vs.classList.toggle("on", nazoriView === "special");
+          vs.setAttribute("aria-pressed", nazoriView === "special" ? "true" : "false");
+        }
+        var tabs = document.getElementById("nazoriTabs");
+        if (tabs) tabs.style.display = nazoriView === "special" ? "none" : "";
+        var bar = document.getElementById("nazoriSpecialBar");
+        if (bar) bar.hidden = nazoriView !== "special";
+      }
+      function nazoriSetView(v) {
+        if (v === "special" && !nazoriHasSpecial()) v = "list";
+        nazoriView = v;
+        nazoriSetFreeMode(false);
+        nazoriSpecialDone = {};
+        if (v === "special") {
+          nazoriSpPos = 0;
+          var seq = nazoriSpecialSeq();
+          if (seq.length) nazoriChar = seq[0];
+        } else {
+          /* 通常表示の表に無い文字（とくべつで使ったカタカナなど）のときは表の先頭へ */
+          var lseq = nazoriSeq();
+          if (lseq.length && lseq.indexOf(nazoriChar) < 0) nazoriChar = lseq[0];
+        }
+        nazoriRender();
+        nazoriScrollToList();
+      }
+      function nazoriSetSpecialPos(pos, sayIt, stay) {
+        var seq = nazoriSpecialSeq();
+        if (!seq.length) return;
+        nazoriSpPos = Math.max(0, Math.min(pos, seq.length - 1));
+        nazoriChar = seq[nazoriSpPos];
+        nazoriRender();
+        if (sayIt) nazoriSpeakCurrent();
+        if (!stay) nazoriScrollToTrace();
+      }
+      /* とくべつ表示の上部: 登録した文字列を大きく出し、練習できた文字から色を付ける。
+         文字をタップすると、その文字の練習へ移る */
+      function nazoriRenderSpecialBar() {
+        var bar = document.getElementById("nazoriSpecialBar");
+        bar.innerHTML = "";
+        var entries = [];
+        if (nazoriSpecial.name) entries.push({ label: "なまえ", str: nazoriSpecial.name, start: 0 });
+        if (nazoriSpecial.word) entries.push({ label: "すきな ことば", str: nazoriSpecial.word, start: (nazoriSpecial.name || "").length });
+        entries.forEach(function (ent) {
+          var wrap = document.createElement("div");
+          wrap.className = "nzsp-entry";
+          var allDone = ent.str.length > 0;
+          for (var k = 0; k < ent.str.length; k++) if (!nazoriSpecialIsDone(ent.start + k, ent.str.charAt(k))) allDone = false;
+          if (allDone) wrap.classList.add("complete");
+          var lab = document.createElement("div");
+          lab.className = "nzsp-label"; lab.textContent = ent.label;
+          wrap.appendChild(lab);
+          var row = document.createElement("div");
+          row.className = "nzsp-chars";
+          ent.str.split("").forEach(function (c, k2) {
+            var pos = ent.start + k2;
+            var b = document.createElement("button");
+            b.type = "button"; b.textContent = c;
+            if (nazoriSpecialIsDone(pos, c)) b.classList.add("done");
+            if (pos === nazoriSpPos) b.classList.add("on");
+            b.setAttribute("aria-label", "「" + c + "」を なぞる");
+            b.setAttribute("aria-pressed", pos === nazoriSpPos ? "true" : "false");
+            nazoriAppendMark(b, c);   /* 保存済みの記録があれば 🌸／⭐ の印も出す */
+            b.addEventListener("click", function () { nazoriSetSpecialPos(pos, true); });
+            row.appendChild(b);
+          });
+          wrap.appendChild(row);
+          bar.appendChild(wrap);
+        });
+      }
+      /* 書けた文字の印: なぞって書けた文字は🌸、みほんなしで書けた文字は⭐。
+         両方の記録がある文字は、両方の印を並べて出す（片方で隠さない） */
+      function nazoriAppendMark(b, c) {
+        var isFree = !!nazoriFree[c], isRec = !!nazoriRec[c];
+        if (!isFree && !isRec) return;
+        var sp = document.createElement("span");
+        sp.className = "nz-mark"; sp.setAttribute("aria-hidden", "true");
+        sp.textContent = (isRec ? "🌸" : "") + (isFree ? "⭐" : "");
+        b.appendChild(sp);
+        var lbl = b.getAttribute("aria-label") || "";
+        b.setAttribute("aria-label", lbl + (isRec && isFree ? "（かけたことが ある／みほんなしでも かけた）" : (isFree ? "（みほんなしで かけた）" : "（かけたことが ある）")));
+      }
+      /* とくべつの位置が「できた」状態か: この回のセッション印（nazoriSpecialDone）
+         だけでなく、保存済みの記録（なぞり＝nazoriRec／みほんなし＝nazoriFree）に
+         その文字の記録があれば「できた」とする。表示を切り替える・開き直す・
+         プロフィールを切り替えて戻っても、書き終えた文字は「できた」のままになる */
+      function nazoriSpecialIsDone(pos, c) {
+        return !!(nazoriSpecialDone[pos] || nazoriRec[c] || nazoriFree[c]);
+      }
       function nazoriRenderChars() {
         var box = document.getElementById("nazoriChars");
         box.innerHTML = "";
         var dakuRow = document.getElementById("nazoriDakuRow");
         var dakuBtn = document.getElementById("nazoriDakuBtn");
+        nazoriSyncViewUI();
+        if (nazoriView === "special") {
+          dakuRow.style.display = "none";
+          nazoriRenderSpecialBar();
+          return;
+        }
         if (nazoriMode === "num") {
           dakuRow.style.display = "none";
           var g = document.createElement("div");
@@ -13844,6 +14198,7 @@
             if (c === nazoriChar) b.className = "on";
             b.setAttribute("aria-label", "すうじの " + NAZORI_NUM_READING[c]);
             b.setAttribute("aria-pressed", c === nazoriChar ? "true" : "false");
+            nazoriAppendMark(b, c);
             b.addEventListener("click", function () { nazoriSetChar(c, true); });
             g.appendChild(b);
           });
@@ -13872,6 +14227,7 @@
             if (c === nazoriChar) b.className = "on";
             b.setAttribute("aria-label", "「" + c + "」を なぞる");
             b.setAttribute("aria-pressed", c === nazoriChar ? "true" : "false");
+            nazoriAppendMark(b, c);
             b.addEventListener("click", function () { nazoriSetChar(c, true); });
             colEl.appendChild(b);
           });
@@ -13882,7 +14238,10 @@
       function nazoriRenderExample() {
         var exBtn = document.getElementById("nazoriExample");
         exBtn.innerHTML = "";
-        if (nazoriMode === "num") {
+        var sc = nazoriEffScript();
+        if (nazoriFreeMode) { exBtn.style.display = "none"; return; }   /* みほんなし中は例も見せない */
+        if (sc === "num") {
+          exBtn.style.display = "";
           var n = Number(nazoriChar);
           var em = document.createElement("span");
           em.className = "em"; em.setAttribute("aria-hidden", "true");
@@ -13894,7 +14253,7 @@
           return;
         }
         var id, dispStr, markChar;
-        if (nazoriMode === "kata") {
+        if (sc === "kata") {
           id = nazoriExampleForKata(nazoriChar);
           if (id == null) { exBtn.style.display = "none"; return; }
           var kw = hintStrip(WORDS[id].k, WORDS[id].h);
@@ -13929,14 +14288,19 @@
         exBtn.setAttribute("aria-label", cleanReading(w.h) + "。おすと よむよ");
       }
       function nazoriSpeakCurrent() {
-        if (nazoriMode === "num") { speak("すうじの " + NAZORI_NUM_READING[nazoriChar]); return; }
-        var id = nazoriMode === "kata" ? nazoriExampleForKata(nazoriChar) : nazoriExampleFor(nazoriChar);
+        var sc = nazoriEffScript();
+        if (sc === "num") { speak("すうじの " + NAZORI_NUM_READING[nazoriChar]); return; }
+        var id = sc === "kata" ? nazoriExampleForKata(nazoriChar) : nazoriExampleFor(nazoriChar);
         if (id != null) speak(nazoriChar + "。" + cleanReading(WORDS[id].h));
         else speak(nazoriChar);
       }
       function nazoriUpdateMarker() {
         var g = document.getElementById("nazoriMarker");
         g.innerHTML = "";
+        if (nazoriFreeMode) {
+          document.getElementById("nazoriStep").textContent = "みほんなし チャレンジちゅう";
+          return;
+        }
         if (nazoriFinished) return;
         var SVGNS = "http://www.w3.org/2000/svg";
         nazoriSamples.forEach(function (s, i) {
@@ -13974,11 +14338,44 @@
         });
         nazoriUpdateMarker();
       }
+      /* みほんなしの出し分け: 見本（ガイド線）と書き順ヒント（番号・矢印）を消し、
+         おてほん・例の言葉も出さない。代わりに「けす」のボタンを出す
+         （判定はボタンではなく、書き終わって止まったら自動で行う）。
+         開始直後だけは nazoriFreeStartPreview が見本の字形を一瞬表示する */
+      function nazoriSyncFreeUI() {
+        var fb = document.getElementById("nazoriFreeBtn");
+        if (fb) {
+          fb.setAttribute("aria-pressed", nazoriFreeMode ? "true" : "false");
+          fb.textContent = nazoriFreeMode ? "みほんを みる" : "🙈 みほんなし";
+        }
+        var fbs = document.getElementById("nazoriFreeBtns");
+        if (fbs) fbs.hidden = !nazoriFreeMode || nazoriFinished;
+        var db = document.getElementById("nazoriDemoBtn");
+        if (db) db.style.display = nazoriFreeMode ? "none" : "";
+        var gd = document.getElementById("nazoriGuides");
+        if (gd) gd.style.display = nazoriFreeMode ? "none" : "";
+        var mk = document.getElementById("nazoriMarker");
+        if (mk) mk.style.display = nazoriFreeMode ? "none" : "";
+      }
       function nazoriRender(resetMsg) {
         nazoriStopDemo();
+        nazoriFreeCancelTimer();    /* 文字が変わる・描き直すときは自動判定タイマーを残さない */
+        nazoriFreeCancelPreview();  /* 見本フラッシュも仕掛け直すので、いったん止める */
+        nazoriFreeCancelGuide();    /* 導きの重ね表示も仕掛け直すので、いったん止める（書き直し使用済みの印は消さない） */
+        /* 導きつき書き直しの使用済みは、文字が変わったときだけリセットする。
+           同じ文字の描き直し（導きからの再開を含む）ではリセットしない */
+        if (nazoriChar !== nazoriFreeRetryChar) { nazoriFreeRetryUsed = false; nazoriFreeRetryChar = nazoriChar; }
+        nazoriSyncViewUI();
+        /* 通常表示で、今の文字種（ひらがな／カタカナ／数字）と違う文字が残っていたら
+           （とくべつで使った文字など）、その文字種の表の先頭に戻す */
+        if (nazoriView === "list" && nazoriScriptOf(nazoriChar) !== nazoriMode) {
+          var lseq0 = nazoriSeq();
+          if (lseq0.length) nazoriChar = lseq0[0];
+        }
         nazoriStroke = 0; nazoriFinished = false; nazoriPointer = null; nazoriPts = []; nazoriLen = 0;
+        nazoriFreeStrokes = [];
         var c = nazoriChar;
-        document.getElementById("nazoriHeading").textContent = "「" + c + "」を なぞろう";
+        document.getElementById("nazoriHeading").textContent = "「" + c + "」を " + (nazoriFreeMode ? "みほんなしで かこう" : "なぞろう");
         nazoriSvg.setAttribute("aria-label", "「" + c + "」を なぞる わく");
         var guides = document.getElementById("nazoriGuides");
         guides.innerHTML = "";
@@ -14006,7 +14403,10 @@
         nazoriRenderChars();
         nazoriRenderExample();
         nazoriUpdateGuides();
+        nazoriSyncFreeUI();
         if (resetMsg !== false) document.getElementById("nazoriStatus").textContent = "";
+        /* みほんなしで文字が始まるたびに、見本の字形だけを一瞬見せる */
+        if (nazoriFreeMode) nazoriFreeStartPreview();
       }
       /* なぞりがき画面（#nazoriEl）の中だけをスクロールして target を
          上の方（固定ヘッダーの下）へ持ってくる。外のページは動かさない。
@@ -14070,21 +14470,68 @@
         var m = nazoriSvg.getScreenCTM();
         return m ? pt.matrixTransform(m.inverse()) : null;
       }
+      /* 書けた文字の記録を付ける（回数＋1・最後に書けた日を今日にする。
+         通常表示・とくべつ表示の両方から呼ばれる） */
+      function nazoriNoteWritten(c) {
+        var r = nazoriRec[c] || { n: 0, d: "" };
+        r.n += 1; r.d = nazoriTodayStr();
+        nazoriRec[c] = r;
+      }
+      /* とくべつ表示で今の文字ができたときに呼ぶ。今の位置に印を付け、
+         その文字列（なまえ／すきな ことば）が この回で全部そろったら、
+         その文字列を返す（すでにそろっていた場合は null） */
+      function nazoriMarkSpecialDone() {
+        if (nazoriView !== "special") return null;
+        var entries = [];
+        if (nazoriSpecial.name) entries.push({ str: nazoriSpecial.name, start: 0 });
+        if (nazoriSpecial.word) entries.push({ str: nazoriSpecial.word, start: (nazoriSpecial.name || "").length });
+        var completed = null;
+        for (var ei = 0; ei < entries.length; ei++) {
+          var ent = entries[ei];
+          if (nazoriSpPos < ent.start || nazoriSpPos >= ent.start + ent.str.length) continue;
+          var wasAll = ent.str.length > 0;
+          for (var k = 0; k < ent.str.length; k++) if (!nazoriSpecialDone[ent.start + k]) wasAll = false;
+          nazoriSpecialDone[nazoriSpPos] = 1;
+          var nowAll = true;
+          for (var k2 = 0; k2 < ent.str.length; k2++) if (!nazoriSpecialDone[ent.start + k2]) nowAll = false;
+          if (nowAll && !wasAll) completed = ent.str;
+        }
+        return completed;
+      }
       function nazoriFinishChar() {
         nazoriFinished = true;
+        var sc = nazoriEffScript();
         /* ひらがなを書き終えたら進み具合に記録する（全71字そろったらスタンプ） */
-        if (nazoriMode === "hira" && achv.nz.indexOf(nazoriChar) < 0) {
+        if (sc === "hira" && achv.nz.indexOf(nazoriChar) < 0) {
           achv.nz.push(nazoriChar);
-          saveState();
           if (nazoriAllHiraDone()) awardStamp("nazoriAll");
         }
+        nazoriNoteWritten(nazoriChar);   /* 書けた文字の記録（回数・日付） */
+        var doneEntry = nazoriMarkSpecialDone();
+        saveState();
+        nazoriRenderChars();   /* 文字えらびの🌸印・とくべつの色付けをその場で反映する */
         nazoriUpdateGuides();
         document.getElementById("nazoriStep").textContent = "はなまる！";
+        var id = null;
+        if (sc !== "num") id = sc === "kata" ? nazoriExampleForKata(nazoriChar) : nazoriExampleFor(nazoriChar);
         var msg;
-        if (nazoriMode === "num") {
+        if (doneEntry) {
+          /* とくべつの文字列が全部そろった: 文字列全体を大きく祝って読み上げる */
+          msg = "「" + doneEntry + "」ぜんぶ かけたね！";
+          if (id != null) {
+            nazoriCollect(id);
+            msg += "「" + cleanReading(WORDS[id].h) + "」を ずかんに あつめたよ。";
+          }
+          document.getElementById("nazoriStatus").textContent = msg;
+          sfx("fanfare");
+          awardStamp("nazori");   /* 初めて書き終えたらスタンプ */
+          celebrate(doneEntry, "⭐");
+          speak("「" + doneEntry + "」！ ぜんぶ かけたね！ すごい！");
+          return;
+        }
+        if (sc === "num") {
           msg = "「" + nazoriChar + "」が かけたね！";
         } else {
-          var id = nazoriMode === "kata" ? nazoriExampleForKata(nazoriChar) : nazoriExampleFor(nazoriChar);
           msg = "「" + nazoriChar + "」が かけたね！";
           if (id != null) {
             nazoriCollect(id);
@@ -14099,6 +14546,12 @@
       }
       nazoriSvg.addEventListener("pointerdown", function (e) {
         if (nazoriFinished || nazoriPointer !== null || nazoriAnim || e.isPrimary === false || (e.pointerType === "mouse" && e.button !== 0)) return;
+        /* 導きの重ね表示の間は書けない（触っても表示は消さず、数秒見せる） */
+        if (nazoriFreeGuideActive) { e.preventDefault(); return; }
+        /* 見本フラッシュの間は書けない: 触ったら見本が消えて書けるようになる
+           （そのタッチ自体では線は引かない） */
+        if (nazoriFreePreview) { e.preventDefault(); nazoriFreeEndPreview(); return; }
+        nazoriFreeCancelTimer();   /* 新しい画を書き始めたら自動判定タイマーを取り消す */
         var p = nazoriLocalPoint(e);
         if (!p) return;
         e.preventDefault();
@@ -14262,6 +14715,22 @@
         if (nazoriPointer === null) return;
         nazoriPointer = null;
         document.getElementById("nazoriLive").setAttribute("d", "");
+        if (nazoriFreeMode) {
+          /* みほんなし中は、線を1本として残すだけにする。判定はボタンではなく、
+             指を離して止まったら自動で行う（nazoriFreeSchedule がタイマーを仕掛ける） */
+          if (!cancelled && nazoriLen >= 3 && nazoriPts.length >= 2) {
+            var SVGNSf = "http://www.w3.org/2000/svg";
+            var dpf = document.createElementNS(SVGNSf, "path");
+            dpf.setAttribute("d", nazoriPts.map(function (q, i) { return (i ? "L" : "M") + q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" "));
+            dpf.setAttribute("class", "drawn-stroke");
+            document.getElementById("nazoriDrawn").appendChild(dpf);
+            nazoriFreeStrokes.push(nazoriPts.slice());
+            sfx("pop");
+          }
+          nazoriPts = []; nazoriLen = 0;
+          nazoriFreeSchedule();
+          return;
+        }
         if (cancelled) { nazoriPts = []; nazoriLen = 0; return; }
         if (nazoriLen < 6 || nazoriPts.length < 2) {
           document.getElementById("nazoriStatus").textContent = "ゆびを うごかして、せんを なぞってみよう。";
@@ -14294,6 +14763,280 @@
           nazoriUpdateGuides();
         }
       }
+      /* ===== みほんなし（見本と書き順ヒントを消して書く挑戦） =====
+         判定は既存の部品（画サンプルのカバー率）を流用し、「画数」と「形」だけを
+         見る（書き順・向きは見ない）。全部の画が合えば成功としてほめ、
+         「みほんなしで かけた」記録を付ける。合わなかったときは失敗にせず、
+         記録にも残さない。
+         画数は合っているのに字形が合わなかったときは、すぐには切り替えず、
+         まず導きを1回だけ入れる: 書いた線を残したまま正しい見本を薄く重ね、
+         合わなかった画の見本だけをオレンジで目立たせて「いろの ついた せんを
+         みてみよう」と案内する（読み上げもする）。約3.5秒見せたら（その間は
+         書けない）画面を消し、同じ文字のみほんなしをもう一度始める（最初の一瞬の
+         見本フラッシュも再び行う）。書き直しでも字形が合わなかったときと、
+         画数自体が合わなかったときは、従来どおり見本ありのなぞりへ切り替える。
+         判定の開始はボタンではなく自動: 画数がお手本に達した状態で指を離して
+         約1.2秒止まったら判定する。画数が足りない間は判定せず、約5秒止まった
+         ままなら行き止まりにしないよう見本ありのなぞりへ案内する。
+         また、みほんなしで文字が始まるたびに、見本の字形だけを最初の一瞬
+         （約1.8秒）見せてから消す。書き順の数字・矢印は出さない。見本が出て
+         いる間は書けず、触ると見本が消えて書けるようになる。見本をもう一度
+         見るボタンは付けない */
+      function nazoriFreeCancelTimer() {
+        if (nazoriFreeTimer !== null) { clearTimeout(nazoriFreeTimer); nazoriFreeTimer = null; }
+      }
+      /* 導きの重ね表示の後片付け（タイマーを止め、表示中フラグを下ろすだけ。
+         書き直し使用済みの印 nazoriFreeRetryUsed はここでは消さない） */
+      function nazoriFreeCancelGuide() {
+        if (nazoriFreeGuideTimer !== null) { clearTimeout(nazoriFreeGuideTimer); nazoriFreeGuideTimer = null; }
+        if (nazoriFreeGuideActive) {
+          nazoriFreeGuideActive = false;
+          nazoriFreeGuideBad = [];
+          var gdG = document.getElementById("nazoriGuides");
+          if (gdG && nazoriFreeMode && !nazoriFreePreview) gdG.style.display = "none";
+        }
+      }
+      /* 見本フラッシュの後片付け（静かに消すだけ。状態文は変えない）。
+         文字の切り替え・画面を離れるときなどに呼ぶ */
+      function nazoriFreeCancelPreview() {
+        if (nazoriFreePreviewTimer !== null) { clearTimeout(nazoriFreePreviewTimer); nazoriFreePreviewTimer = null; }
+        if (nazoriFreePreview) {
+          nazoriFreePreview = false;
+          var gd0 = document.getElementById("nazoriGuides");
+          if (gd0 && nazoriFreeMode) gd0.style.display = "none";
+        }
+      }
+      /* 見本フラッシュ開始: 全ての画を同じ濃さのガイドとして出し、
+         書き順ヒント（マーカー）は出したままにしない（みほんなし中は非表示のまま） */
+      function nazoriFreeStartPreview() {
+        nazoriFreeCancelPreview();
+        if (!nazoriFreeMode || nazoriFinished) return;
+        nazoriFreePreview = true;
+        var gd = document.getElementById("nazoriGuides");
+        if (gd) gd.style.display = "";
+        nazoriPaths.forEach(function (p) { p.setAttribute("class", "guide"); p.style.opacity = ""; });
+        document.getElementById("nazoriStatus").textContent = "みほんを よく みてね。";
+        nazoriFreePreviewTimer = setTimeout(function () {
+          nazoriFreePreviewTimer = null;
+          nazoriFreeEndPreview();
+        }, 1800);
+      }
+      /* 見本を消して書ける状態にする（時間切れ・タップで早めに消す、の共通処理） */
+      function nazoriFreeEndPreview() {
+        if (!nazoriFreePreview) return;
+        if (nazoriFreePreviewTimer !== null) { clearTimeout(nazoriFreePreviewTimer); nazoriFreePreviewTimer = null; }
+        nazoriFreePreview = false;
+        var gd = document.getElementById("nazoriGuides");
+        if (gd && nazoriFreeMode) gd.style.display = "none";
+        if (nazoriFreeMode && !nazoriFinished && !nazoriEl.hidden) {
+          document.getElementById("nazoriStatus").textContent = "みほんを かくしたよ。「" + nazoriChar + "」を おもいだして かいてみよう。かきおわったら、そのまま まっててね。";
+        }
+      }
+      /* 書き終わって止まったら自動で判定するためのタイマーを仕掛ける。
+         画数がお手本に達している（書き足して超えた場合も）→ 約1.2秒後に判定。
+         画数が足りない → 判定はせず、約5秒止まったままなら見本ありへ案内。
+         何も書いていないときは仕掛けない（始める前から追い出さない） */
+      function nazoriFreeSchedule() {
+        nazoriFreeCancelTimer();
+        if (!nazoriFreeMode || nazoriFinished || !nazoriFreeStrokes.length) return;
+        var need = nazoriSamples.length;
+        if (!need) return;
+        if (nazoriFreeStrokes.length >= need) {
+          nazoriFreeTimer = setTimeout(function () { nazoriFreeTimer = null; nazoriFreeAutoJudge(); }, 1200);
+        } else {
+          nazoriFreeTimer = setTimeout(function () { nazoriFreeTimer = null; nazoriFreeToSample(); }, 5000);
+        }
+      }
+      /* 自動判定: 判定そのものは従来どおり（画数と形、書き順は見ない）。
+         合えば成功。画数は合っているのに字形が合わなかったときは、まだ
+         導きを使っていなければ導き（重ね表示＋書き直し1回）へ進み、
+         それ以外（書き直しでも合わなかった／画数自体が合わない）は
+         見本ありのなぞりへ切り替える */
+      function nazoriFreeAutoJudge() {
+        if (!nazoriFreeMode || nazoriFinished || nazoriEl.hidden) return;
+        if (nazoriFreeStrokes.length < nazoriSamples.length) { nazoriFreeSchedule(); return; }
+        var detail = nazoriFreeJudgeDetail();
+        if (detail.ok) { nazoriFreeSuccess(); return; }
+        if (detail.countOk && !nazoriFreeRetryUsed && detail.bad.length) { nazoriFreeShowGuide(detail.bad); return; }
+        nazoriFreeToSample();
+      }
+      /* 導き: 書いた線を残したまま、正しい見本を薄く重ねて表示する。
+         合わなかった画は見本側をオレンジ（.free-guide-bad）にする。
+         案内文を表示して読み上げ、約3.5秒見せたら同じ文字のみほんなしを
+         もう一度始める。その間は書けない（pointerdown 側で止める） */
+      function nazoriFreeShowGuide(bad) {
+        nazoriFreeCancelTimer();
+        nazoriFreeCancelPreview();
+        nazoriFreeRetryUsed = true;   /* 導きつきの書き直しは、この文字では1回だけ */
+        nazoriFreeGuideActive = true;
+        nazoriFreeGuideBad = bad.slice();
+        var gd = document.getElementById("nazoriGuides");
+        if (gd) gd.style.display = "";
+        nazoriPaths.forEach(function (p, i) {
+          p.setAttribute("class", "guide " + (nazoriFreeGuideBad.indexOf(i) >= 0 ? "free-guide-bad" : "free-guide"));
+          p.style.opacity = "";
+        });
+        var mk = document.getElementById("nazoriMarker");
+        if (mk) mk.style.display = "none";   /* 書き順ヒントは重ね表示でも出さない */
+        var fbs = document.getElementById("nazoriFreeBtns");
+        if (fbs) fbs.hidden = true;          /* 表示中は「けす」も押せないようにする */
+        var msg = "いろの ついた せんを みてみよう。";
+        document.getElementById("nazoriStatus").textContent = msg;
+        speak(msg);
+        nazoriFreeGuideTimer = setTimeout(function () {
+          nazoriFreeGuideTimer = null;
+          nazoriFreeGuideRestart();
+        }, 3500);
+      }
+      /* 導きの表示が終わったら、キャンバスを消して同じ文字のみほんなしを
+         もう一度始める。nazoriRender が書いた線を消し、最初の一瞬の見本
+         フラッシュも再び行う。同じ文字なので書き直し使用済みの印は残る */
+      function nazoriFreeGuideRestart() {
+        nazoriFreeGuideActive = false;
+        nazoriFreeGuideBad = [];
+        if (!nazoriFreeMode || nazoriFinished || nazoriEl.hidden) return;
+        nazoriRender();
+      }
+      /* 見本ありのなぞりへ案内して切り替える（失敗扱いにせず、記録も残さない） */
+      function nazoriFreeToSample() {
+        nazoriFreeCancelTimer();
+        if (!nazoriFreeMode || nazoriFinished || nazoriEl.hidden) return;
+        nazoriSetFreeMode(false);
+        var m = "みほんを みて かいてみよう。";
+        document.getElementById("nazoriStatus").textContent = m;
+        speak(m);
+      }
+      function nazoriSetFreeMode(on) {
+        nazoriFreeCancelTimer();
+        nazoriFreeCancelGuide();
+        nazoriFreeRetryUsed = false;   /* みほんなしの入り直しは、新しい挑戦として数え直す */
+        nazoriFreeRetryChar = nazoriChar;
+        nazoriFreeMode = !!on;
+        nazoriFreeStrokes = [];
+        nazoriRender();
+        if (nazoriFreeMode) {
+          var m = "みほんを よく みてね。「" + nazoriChar + "」を おぼえたら、かくすよ。";
+          document.getElementById("nazoriStatus").textContent = m;
+          speak(m);
+        }
+      }
+      /* お手本の画とユーザーの線（画数がお手本と同数の配列）を対応付けて、
+         合わなかったお手本の画の番号の配列を返す（形の見方は従来どおり:
+         順番に関係なく一番合う組み合わせで対応付け＝書き順は見ない。画ごとに
+         「お手本を覆えているか」と「お手本から離れていないか」を見る） */
+      function nazoriFreeEvalBad(userStrokes) {
+        var pairs = [];
+        for (var i = 0; i < nazoriSamples.length; i++) {
+          for (var j = 0; j < userStrokes.length; j++) {
+            pairs.push({ i: i, j: j, cov: nazoriCoverage(nazoriSamples[i], userStrokes[j], 17) });
+          }
+        }
+        pairs.sort(function (a, b) { return b.cov - a.cov; });
+        var usedG = {}, usedU = {}, match = {};
+        pairs.forEach(function (p) {
+          if (usedG[p.i] || usedU[p.j]) return;
+          usedG[p.i] = 1; usedU[p.j] = 1; match[p.i] = p;
+        });
+        var bad = [];
+        for (var gi = 0; gi < nazoriSamples.length; gi++) {
+          var m = match[gi];
+          if (!m || m.cov < 0.55 || nazoriUserCoverage(nazoriSamples[gi], userStrokes[m.j], 17) < 0.5) bad.push(gi);
+        }
+        return bad;
+      }
+      /* みほんなしの判定の詳細を返す。
+         countOk: 画数が合ったものとして扱えるか。画数が足りないときだけ false。
+         画数がお手本より多いときは、1画を途中で分けて書いた可能性を考え、
+         連続する複数の画を1画として合成してから対応付け・カバー率を見る
+         （合成の組み合わせを試し、いちばん合うものを採用する）。合成して
+         字形が覆えていれば「画数は合ったもの」として成功／導きへ進める。
+         ok: 全ての画が合っているか。
+         bad: 合わなかったお手本の画の番号（導きの色付けに使う） */
+      function nazoriFreeJudgeDetail() {
+        if (!nazoriSamples.length || nazoriFreeStrokes.length < nazoriSamples.length) {
+          return { countOk: false, ok: false, bad: [] };
+        }
+        if (nazoriFreeStrokes.length === nazoriSamples.length) {
+          var bad0 = nazoriFreeEvalBad(nazoriFreeStrokes);
+          return { countOk: true, ok: bad0.length === 0, bad: bad0 };
+        }
+        /* 画数超過: 連続する画の合成パターンを試し、合わない画がいちばん
+           少ないものを採用する。超過が大きいときは、つなぎ目（前の画の終点と
+           次の画の始点）の近い順に合成して同数まで減らす */
+        var G = nazoriSamples.length, U = nazoriFreeStrokes.length;
+        var best = null;
+        if (U - G <= 4) {
+          var rec = function (idx, groups) {
+            if (best && best.length === 0) return;
+            if (groups.length === G) {
+              if (idx !== U) return;
+              var merged = groups.map(function (g) {
+                var pts = [];
+                g.forEach(function (si) { pts = pts.concat(nazoriFreeStrokes[si]); });
+                return pts;
+              });
+              var bad = nazoriFreeEvalBad(merged);
+              if (!best || bad.length < best.length) best = bad;
+              return;
+            }
+            var maxTake = (U - idx) - (G - groups.length - 1);
+            for (var take = 1; take <= maxTake; take++) {
+              var g = [];
+              for (var t = 0; t < take; t++) g.push(idx + t);
+              groups.push(g);
+              rec(idx + take, groups);
+              groups.pop();
+              if (best && best.length === 0) return;
+            }
+          };
+          rec(0, []);
+        } else {
+          var strokes = nazoriFreeStrokes.slice();
+          while (strokes.length > G) {
+            var bestPair = -1, bestGap = Infinity;
+            for (var pi = 0; pi < strokes.length - 1; pi++) {
+              var a = strokes[pi], b2 = strokes[pi + 1];
+              if (!a.length || !b2.length) continue;
+              var gap = Math.hypot(b2[0].x - a[a.length - 1].x, b2[0].y - a[a.length - 1].y);
+              if (gap < bestGap) { bestGap = gap; bestPair = pi; }
+            }
+            if (bestPair < 0) break;
+            strokes.splice(bestPair, 2, strokes[bestPair].concat(strokes[bestPair + 1]));
+          }
+          best = nazoriFreeEvalBad(strokes);
+        }
+        if (!best) best = [];
+        return { countOk: true, ok: best.length === 0, bad: best };
+      }
+      function nazoriFreeJudge() {
+        return nazoriFreeJudgeDetail().ok;
+      }
+      function nazoriFreeSuccess() {
+        nazoriFreeCancelTimer();
+        nazoriFreeCancelGuide();
+        nazoriFreeRetryUsed = false;   /* 成功したら書き直しの回数はリセットする */
+        nazoriFinished = true;
+        var r = nazoriFree[nazoriChar] || { n: 0, d: "" };
+        r.n += 1; r.d = nazoriTodayStr();
+        nazoriFree[nazoriChar] = r;
+        nazoriMarkSpecialDone();   /* とくべつ表示では、その文字も「できた」にする */
+        saveState();
+        nazoriSyncFreeUI();
+        nazoriRenderChars();   /* 文字えらび・とくべつの印をその場で付ける */
+        document.getElementById("nazoriStep").textContent = "はなまる！";
+        var msg = "すごい！「" + nazoriChar + "」が みほんなしで かけたね！";
+        document.getElementById("nazoriStatus").textContent = msg;
+        sfx("fanfare");
+        celebrate("みほんなしで かけたね！", "⭐");
+        speak(msg);
+      }
+      function nazoriFreeClearAll() {
+        nazoriFreeCancelTimer();
+        nazoriFreeCancelGuide();
+        nazoriFreeStrokes = [];
+        document.getElementById("nazoriDrawn").innerHTML = "";
+        document.getElementById("nazoriStatus").textContent = "";
+      }
       nazoriSvg.addEventListener("pointerup", function () { nazoriEndStroke(false); });
       nazoriSvg.addEventListener("pointercancel", function () { nazoriEndStroke(true); });
       document.getElementById("nazoriBtn").addEventListener("click", function () {
@@ -14303,7 +15046,7 @@
         nazoriEl.scrollTop = 0;
         speak("なぞりがき！すきな もじを えらんで、ゆびで なぞってね");
       });
-      document.getElementById("nazoriClose").addEventListener("click", function () { nazoriStopDemo(); nazoriEl.hidden = true; });
+      document.getElementById("nazoriClose").addEventListener("click", function () { nazoriStopDemo(); nazoriFreeCancelTimer(); nazoriFreeCancelPreview(); nazoriFreeCancelGuide(); nazoriEl.hidden = true; });
       document.getElementById("nazoriTabHira").addEventListener("click", function () { nazoriSetMode("hira"); });
       document.getElementById("nazoriTabKata").addEventListener("click", function () { nazoriSetMode("kata"); nazoriSpeakCurrent(); });
       document.getElementById("nazoriTabNum").addEventListener("click", function () { nazoriSetMode("num"); nazoriSpeakCurrent(); });
@@ -14317,14 +15060,23 @@
       });
       document.getElementById("nazoriExample").addEventListener("click", function () { nazoriSpeakCurrent(); });
       document.getElementById("nazoriHearBtn").addEventListener("click", function () { nazoriSpeakCurrent(); });
-      document.getElementById("nazoriResetBtn").addEventListener("click", function () { nazoriRender(); });
+      document.getElementById("nazoriViewList").addEventListener("click", function () { nazoriSetView("list"); });
+      document.getElementById("nazoriViewSpecial").addEventListener("click", function () { nazoriSetView("special"); nazoriSpeakCurrent(); });
+      document.getElementById("nazoriFreeBtn").addEventListener("click", function () { nazoriSetFreeMode(!nazoriFreeMode); });
+      document.getElementById("nazoriFreeClear").addEventListener("click", function () { nazoriFreeClearAll(); });
+      document.getElementById("nazoriResetBtn").addEventListener("click", function () {
+        nazoriSpecialDone = {};   /* とくべつの「できた」印も はじめからにする */
+        nazoriRender();
+      });
       document.getElementById("nazoriNextBtn").addEventListener("click", function () {
         var seq = nazoriSeq();
+        if (nazoriView === "special") { nazoriSetSpecialPos((nazoriSpPos + 1) % seq.length, true, true); return; }
         var i = seq.indexOf(nazoriChar);
         nazoriSetChar(seq[(i + 1) % seq.length], true, true);
       });
       document.getElementById("nazoriPrevBtn").addEventListener("click", function () {
         var seq = nazoriSeq();
+        if (nazoriView === "special") { nazoriSetSpecialPos((nazoriSpPos - 1 + seq.length) % seq.length, true, true); return; }
         var i = seq.indexOf(nazoriChar);
         nazoriSetChar(seq[(i - 1 + seq.length) % seq.length], true, true);
       });
@@ -14357,6 +15109,128 @@
           nazoriAnim = requestAnimationFrame(frame);
         }
         playStroke();
+      });
+
+      /* ===== とくべつ練習の登録（大人用設定・今選んでいるプロフィール用） =====
+         登録できるのは書き順データにある文字だけ。書けない文字（漢字・小さい
+         かな等）が混ざっていたら、その文字を除いて登録し、除いた文字を知らせる */
+      function renderNzSpecialUI() {
+        var line = document.getElementById("nzSpProfileLine");
+        if (line) {
+          var pname = (profileNames[activeProfile] || "").trim();
+          line.textContent = pname ? ST("d_manageProfile", { name: pname }) : ST("d_manageProfileNum", { n: activeProfile + 1 });
+        }
+        var nIn = document.getElementById("nzSpName"), wIn = document.getElementById("nzSpWord");
+        if (nIn && document.activeElement !== nIn) nIn.value = nazoriSpecial.name || "";
+        if (wIn && document.activeElement !== wIn) wIn.value = nazoriSpecial.word || "";
+      }
+      var nzSpSaveBtn = document.getElementById("nzSpSaveBtn");
+      if (nzSpSaveBtn) nzSpSaveBtn.addEventListener("click", function () {
+        var nIn = document.getElementById("nzSpName"), wIn = document.getElementById("nzSpWord");
+        var rn = sanitizeNzString(nIn ? nIn.value : "");
+        var rw = sanitizeNzString(wIn ? wIn.value : "");
+        nazoriSpecial = { name: rn.text, word: rw.text };
+        saveState();
+        renderNzSpecialUI();
+        var msgEl = document.getElementById("nzSpMsg");
+        if (msgEl) {
+          var dropped = rn.dropped.slice();
+          rw.dropped.forEach(function (c) { if (dropped.indexOf(c) < 0) dropped.push(c); });
+          if (!rn.text && !rw.text) msgEl.textContent = ST("d_nzSpCleared");
+          else if (dropped.length) msgEl.textContent = ST("d_nzSpSavedDrop", { chars: dropped.join("・") });
+          else if (rn.tooLong || rw.tooLong) msgEl.textContent = ST("d_nzSpTooLong");
+          else msgEl.textContent = ST("d_nzSpSaved");
+        }
+        /* なぞりがきを開いたままなら、切り替えの出し分けをその場で合わせる */
+        if (!nazoriEl.hidden) {
+          nazoriSyncViewUI();
+          if (nazoriView === "list") {
+            var lseq = nazoriSeq();
+            if (lseq.length && lseq.indexOf(nazoriChar) < 0) nazoriChar = lseq[0];
+          }
+          nazoriRender();
+        }
+      });
+
+      /* ===== 大人用「かけた もじの きろく」（五十音表の形で一覧する） =====
+         書けた文字は回数が多いほど濃く、みほんなしで書けた文字は金色のふちと
+         ⭐で区別する。ひらがな・カタカナ・数字を切り替えて見られる */
+      var nzRecScript = "hira";
+      function nzRecCell(c) {
+        var cell = document.createElement("div");
+        cell.className = "nzrec-cell";
+        var r = nazoriRec[c], f = nazoriFree[c];
+        if (r) cell.classList.add(r.n >= 5 ? "lv3" : (r.n >= 2 ? "lv2" : "lv1"));
+        if (f) cell.classList.add("free");
+        var ch = document.createElement("span");
+        ch.className = "nzrec-ch"; ch.textContent = c;
+        cell.appendChild(ch);
+        var nEl = document.createElement("span");
+        nEl.className = "nzrec-n";
+        nEl.textContent = r ? "×" + r.n + (f ? " ⭐" : "") : (f ? "⭐" : "");
+        cell.appendChild(nEl);
+        var label = "「" + c + "」";
+        if (r) label += " " + r.n + "回書けた（" + ST("d_nzRecLast", { date: fmtDateStr(r.d) }) + "）";
+        else label += " まだ書いていない";
+        if (f) label += "／みほんなしで " + f.n + "回書けた";
+        cell.setAttribute("aria-label", label);
+        cell.title = label;
+        return cell;
+      }
+      function renderNazoriRecord() {
+        var line = document.getElementById("nzRecProfileLine");
+        if (line) {
+          var pname = (profileNames[activeProfile] || "").trim();
+          line.textContent = pname ? ST("d_manageProfile", { name: pname }) : ST("d_manageProfileNum", { n: activeProfile + 1 });
+        }
+        [["nzRecTabHira", "hira"], ["nzRecTabKata", "kata"], ["nzRecTabNum", "num"]].forEach(function (pair) {
+          var b = document.getElementById(pair[0]);
+          if (!b) return;
+          var on = nzRecScript === pair[1];
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var body = document.getElementById("nzRecBody");
+        if (!body) return;
+        body.innerHTML = "";
+        var chars = [];
+        if (nzRecScript === "num") {
+          var g = document.createElement("div");
+          g.className = "nzrec-num-grid";
+          NAZORI_NUMS.forEach(function (c) { chars.push(c); g.appendChild(nzRecCell(c)); });
+          body.appendChild(g);
+        } else {
+          [NAZORI_COLS_BASIC, NAZORI_COLS_DAKU].forEach(function (colsSet, si) {
+            var table = document.createElement("div");
+            table.className = "nazori-table";
+            if (si > 0) table.style.marginTop = "10px";
+            colsSet.forEach(function (col) {
+              var colEl = document.createElement("div");
+              colEl.className = "nazori-col";
+              col.forEach(function (c0) {
+                if (!c0) {
+                  var sp = document.createElement("div");
+                  sp.className = "nazori-cell-empty"; sp.setAttribute("aria-hidden", "true");
+                  colEl.appendChild(sp);
+                  return;
+                }
+                var c = nzRecScript === "kata" ? nazoriHiraToKata(c0) : c0;
+                chars.push(c);
+                colEl.appendChild(nzRecCell(c));
+              });
+              table.appendChild(colEl);
+            });
+            body.appendChild(table);
+          });
+        }
+        var n = 0, fn = 0;
+        chars.forEach(function (c) { if (nazoriRec[c]) n++; if (nazoriFree[c]) fn++; });
+        var cl = document.getElementById("nzRecCountLine");
+        if (cl) cl.textContent = ST("d_nzRecCount", { n: fmt(n), f: fmt(fn) });
+      }
+      [["nzRecTabHira", "hira"], ["nzRecTabKata", "kata"], ["nzRecTabNum", "num"]].forEach(function (pair) {
+        var b = document.getElementById(pair[0]);
+        if (b) b.addEventListener("click", function () { nzRecScript = pair[1]; renderNazoriRecord(); });
       });
 
       /* ===== おととことば（本物の効果音は assets/sounds/ のMP3別ファイル、全40種・CC0） =====

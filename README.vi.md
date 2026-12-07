@@ -4,7 +4,7 @@
 
 Một trò chơi từ vựng để trẻ nhỏ vừa chơi vừa mở rộng vốn từ, chơi được trên trình duyệt. **Hoàn toàn miễn phí, không thu phí.**
 
-Phiên bản hiện tại: **3.8**
+Phiên bản hiện tại: **3.9**
 
 **▶ Chơi: https://kagoya.github.io/goigoi/**
 
@@ -33,6 +33,7 @@ Phiên bản hiện tại: **3.8**
 - Những từ có cùng cách đọc nhưng khác nghĩa (ví dụ: はな = 花 "hoa" và 鼻 "mũi"; たこ = タコ "bạch tuộc" và 凧 "diều") được phân biệt bằng hình ảnh và chữ Hán, và được sưu tầm riêng trong ずかん
 - Hình ảnh của một từ có thể đổi thành ảnh chụp trong Cài đặt, tại 「言葉の絵を変える」 (ảnh được tự động thu nhỏ dung lượng và lưu lại; được bao gồm trong bản sao lưu và có thể khôi phục về mặc định)
 - Việc chấm なぞりがき có thể cài đặt từng mục trong Cài đặt: số nét, thứ tự nét, hướng, hình dạng và hình dạng chính xác (cũng có thể chọn theo cấp độ 1–5; mặc định tương đương cấp độ 4)
+- なぞりがき còn có chế độ luyện tập「とくべつ」, chỉ luyện các chữ đã đăng ký như tên của bé, theo đúng thứ tự. Các chữ đã viết được ghi lại (dấu 🌸 trong bảng chọn chữ và màn hình ghi chép cho người lớn「かけた もじの きろく」), và ở chế độ「みほんなし」, chữ mẫu chỉ hiện trong giây lát trước khi bé viết theo trí nhớ (viết được sẽ ghi ⭐)
 - Phần giải thích trên trang Cài đặt có 14 ngôn ngữ (tiếng Nhật, tiếng Nhật dễ hiểu kèm furigana, English, tiếng Trung giản thể, tiếng Trung phồn thể, Português, Español, Tiếng Việt, tiếng Thái, tiếng Hàn, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Indonesia). Các thuật ngữ và từ vựng trong trò chơi vẫn giữ nguyên tiếng Nhật
 - Màn hình Cài đặt cũng có nút mở danh mục cho người lớn (PDF) bằng ngôn ngữ đã chọn
 - Hồ sơ cho tối đa 3 anh chị em. Ngoài ra còn có 保護者レポート, 「きろく」 và sao lưu bản ghi

@@ -4,7 +4,7 @@
 
 A word game for toddlers to enjoy growing their vocabulary, playable in a web browser. **Completely free — no charges.**
 
-Current version: **3.8**
+Current version: **3.9**
 
 **▶ Play: https://kagoya.github.io/goigoi/**
 
@@ -33,6 +33,7 @@ Current version: **3.8**
 - Words with the same reading but different meanings (for example はな = 花 "flower" and 鼻 "nose"; たこ = タコ "octopus" and 凧 "kite") are distinguished by their pictures and kanji, and are collected separately in the ずかん
 - The picture for a word can be replaced with a photo from Settings, in 「言葉の絵を変える」 (the photo is automatically reduced in size and saved; it is included in backups and can be reset to the default)
 - The なぞりがき tracing checks can be set individually in Settings: stroke count, stroke order, direction, shape, and exact shape (levels 1–5 can also be chosen; the default is equivalent to level 4)
+- なぞりがき also offers a “とくべつ” (special) practice mode, for tracing only registered characters such as the child's name, in order. Characters the child has traced are recorded (a 🌸 mark in the character picker, and an adult record screen, かけた もじの きろく), and in みほんなし the model is shown only for a moment before writing from memory (a ⭐ is recorded on success)
 - The explanations on the Settings page are available in 14 languages (Japanese, Easy Japanese with furigana, English, Simplified Chinese, Traditional Chinese, Portuguese, Spanish, Vietnamese, Thai, Korean, French, German, Italian, Indonesian). In-game terms and words remain in Japanese
 - The Settings screen also has a button that opens the catalog for adults (PDF) in the language you selected
 - Sibling profiles for up to 3 children. There is also a 保護者レポート, the 「きろく」, and backup of records

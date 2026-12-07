@@ -4,7 +4,7 @@
 
 Permainan kata untuk anak usia dini yang dapat dimainkan di peramban, untuk menambah kosakata sambil bermain. **Sepenuhnya gratis, tanpa biaya.**
 
-Versi saat ini: **3.8**
+Versi saat ini: **3.9**
 
 **▶ Main: https://kagoya.github.io/goigoi/**
 
@@ -33,6 +33,7 @@ Versi saat ini: **3.8**
 - Kata-kata dengan bacaan yang sama tetapi arti berbeda (misalnya はな = 花 "bunga" dan 鼻 "hidung"; たこ = タコ "gurita" dan 凧 "layang-layang") dibedakan dengan gambar dan kanji, dan dikumpulkan secara terpisah di ずかん
 - Gambar suatu kata dapat diganti dengan foto dari Pengaturan, di 「言葉の絵を変える」 (foto otomatis diperkecil ukurannya dan disimpan; termasuk dalam cadangan dan dapat dikembalikan ke bawaan)
 - Penilaian なぞりがき dapat diatur satu per satu di Pengaturan: jumlah goresan, urutan goresan, arah, bentuk, dan bentuk persis (dapat juga dipilih dengan level 1–5; pengaturan awal setara dengan level 4)
+- なぞりがき juga memiliki latihan「とくべつ」, untuk berlatih hanya karakter yang didaftarkan, seperti nama anak, secara berurutan. Karakter yang sudah ditulis akan tercatat (tanda 🌸 di tabel karakter dan layar catatan untuk orang dewasa「かけた もじの きろく」), dan pada「みほんなし」contoh huruf hanya ditampilkan sesaat sebelum menulis dari ingatan (jika berhasil, tercatat ⭐)
 - Penjelasan di halaman Pengaturan dapat dipilih dari 14 bahasa (bahasa Jepang, bahasa Jepang mudah dengan furigana, English, bahasa Tionghoa sederhana, bahasa Tionghoa tradisional, Português, Español, bahasa Vietnam, bahasa Thai, bahasa Korea, Français, Deutsch, Italiano, Bahasa Indonesia). Istilah dan kata di dalam permainan tetap dalam bahasa Jepang
 - Layar Pengaturan juga memiliki tombol untuk membuka katalog untuk orang dewasa (PDF) dalam bahasa yang dipilih
 - Profil untuk saudara kandung, hingga 3 anak. Ada juga 保護者レポート, 「きろく」, dan cadangan catatan

@@ -4,7 +4,7 @@
 
 Ein Wortspiel für Kleinkinder, das im Browser gespielt wird und spielerisch den Wortschatz erweitert. **Komplett kostenlos – keine Gebühren.**
 
-Aktuelle Version: **3.8**
+Aktuelle Version: **3.9**
 
 **▶ Spielen: https://kagoya.github.io/goigoi/**
 
@@ -33,6 +33,7 @@ Aktuelle Version: **3.8**
 - Wörter mit gleicher Lesung, aber unterschiedlicher Bedeutung (zum Beispiel はな = 花 „Blume“ und 鼻 „Nase“; たこ = タコ „Tintenfisch“ und 凧 „Drachen“) werden durch Bild und Kanji unterschieden und im ずかん getrennt gesammelt
 - Das Bild eines Wortes kann in den Einstellungen unter 「言葉の絵を変える」 durch ein Foto ersetzt werden (das Foto wird automatisch verkleinert und gespeichert; es ist in Sicherungen enthalten und kann auf den Standard zurückgesetzt werden)
 - Die Bewertung von なぞりがき kann in den Einstellungen einzeln eingestellt werden: Strichzahl, Strichfolge, Richtung, Form und exakte Form (auch über die Stufen 1–5 wählbar; die Anfangseinstellung entspricht Stufe 4)
+- なぞりがき bietet außerdem eine „とくべつ“-Übung, bei der nur registrierte Zeichen wie der Name des Kindes in der richtigen Reihenfolge geübt werden. Geschriebene Zeichen werden gespeichert (🌸 in der Zeichentabelle und eine Übersicht für Erwachsene „かけた もじの きろく“), und bei „みほんなし“ wird die Vorlage nur kurz gezeigt, bevor aus dem Gedächtnis geschrieben wird (bei Gelingen wird ein ⭐ eingetragen)
 - Die Erklärungen auf der Seite „Einstellungen“ können in 14 Sprachen gewählt werden (Japanisch, einfaches Japanisch mit Furigana, English, vereinfachtes Chinesisch, traditionelles Chinesisch, Português, Español, Vietnamesisch, Thailändisch, Koreanisch, Français, Deutsch, Italiano, Bahasa Indonesia). Die Begriffe und Wörter im Spiel bleiben auf Japanisch
 - Der Bildschirm „Einstellungen“ hat außerdem eine Schaltfläche, die den Katalog für Erwachsene (PDF) in der gewählten Sprache öffnet
 - Profile für Geschwister, für bis zu 3 Kinder. Es gibt außerdem den 保護者レポート, das 「きろく」 und eine Sicherung der Aufzeichnungen

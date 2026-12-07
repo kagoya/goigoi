@@ -4,7 +4,7 @@
 
 Un juego de palabras para que los niños pequeños amplíen su vocabulario jugando, disponible en el navegador. **Completamente gratis, sin cargos.**
 
-Versión actual: **3.8**
+Versión actual: **3.9**
 
 **▶ Jugar: https://kagoya.github.io/goigoi/**
 
@@ -33,6 +33,7 @@ Versión actual: **3.8**
 - Las palabras con la misma lectura pero significados diferentes (por ejemplo, はな = 花 «flor» y 鼻 «nariz»; たこ = タコ «pulpo» y 凧 «cometa») se distinguen por la imagen y el kanji, y se recogen por separado en el ずかん
 - La imagen de una palabra puede cambiarse por una foto en Ajustes, en 「言葉の絵を変える」 (la foto se reduce automáticamente y se guarda; se incluye en la copia de seguridad y puede restablecerse al valor predeterminado)
 - La evaluación de なぞりがき puede ajustarse en Ajustes, elemento por elemento: número de trazos, orden de los trazos, dirección, forma y forma exacta (también se puede elegir por niveles 1–5; el valor predeterminado equivale al nivel 4)
+- なぞりがき también tiene la práctica «とくべつ», para practicar solo los caracteres registrados, como el nombre del niño, en orden. Los caracteres trazados quedan registrados (marca 🌸 en la tabla de caracteres y la pantalla de registro para adultos «かけた もじの きろく»), y en «みほんなし» el modelo se muestra solo un instante antes de escribir de memoria (al lograrlo se registra ⭐)
 - Las explicaciones de la página de Ajustes están disponibles en 14 idiomas (japonés, japonés fácil con furigana, English, chino simplificado, chino tradicional, Português, Español, vietnamita, tailandés, coreano, francés, alemán, italiano, indonesio). Los términos y las palabras del juego permanecen en japonés
 - La pantalla de Ajustes también tiene un botón que abre el catálogo para adultos (PDF) en el idioma seleccionado
 - Perfiles para hasta 3 hermanos. También hay un 保護者レポート, el 「きろく」 y copia de seguridad de los registros
