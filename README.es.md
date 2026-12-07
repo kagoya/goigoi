@@ -4,7 +4,7 @@
 
 Un juego de palabras para que los niños pequeños amplíen su vocabulario jugando, disponible en el navegador. **Completamente gratis, sin cargos.**
 
-Versión actual: **3.7**
+Versión actual: **3.8**
 
 **▶ Jugar: https://kagoya.github.io/goigoi/**
 

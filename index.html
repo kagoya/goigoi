@@ -2038,7 +2038,7 @@
         <p class="adult-note" data-i18n="about2">言葉のカードをタップすると、その言葉が声で読み上げられ、関係のある言葉が周りに並びます。気になる言葉を次々とたどっていくうちに、知っている言葉が少しずつ増えていきます。</p>
         <p class="adult-note" data-i18n="about3">クイズで別の答えを選んでも失敗にはせず、正解を一緒に確認して褒める作りです。競争もありません。言葉を見つけてずかんに集める楽しさの中で、自分のペースで遊べます。出てくる言葉は、日常生活でよく使うものを中心に出るよう調整しています。上の設定で、言葉の数や文字の表示を、使う人に合わせて変えられます。</p>
         <p class="credit-line" data-i18n="creditAuthor">作者： @kagoya</p>
-        <p class="credit-line">バージョン 3.7</p>
+        <p class="credit-line">バージョン 3.8</p>
         <p class="credit-line" data-i18n="creditKanji">書き順データ：KanjiVG © Ulrich Apel（CC BY-SA 3.0）</p>
         <p class="credit-line" data-i18n="creditSfx">効果音（おととことば）：CC0の録音素材（Freesound等）</p>
         <p class="adult-note"><span data-i18n="licensePre">このゲームは、クリエイティブ・コモンズ表示 4.0 国際ライセンス（CC BY 4.0）で公開しています。作者名を表示すれば、複製や再配布、改変もできます。ライセンスの内容は</span><a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener" data-i18n="licenseLink">クリエイティブ・コモンズのページ</a><span data-i18n="licensePost">で確認できます。</span></p>
@@ -14188,12 +14188,15 @@
         }
         /* かくすう: 本数がお手本と違う書き方をした */
         if (chk.count) {
-          /* 少ない: これから書く画まで、1本で続けて書いた */
+          /* 少ない: これから書く画まで、1本で続けて書いた。
+             ただし次の画が近いだけ（濁点など）では合体とみなさないよう、
+             書いた長さが「いまの画の長さ＋次の画の長さの8割」以上あることも
+             条件にする（本当に2画分を書いたときだけ合体とみなす） */
           var merged = false;
           for (var j2 = nazoriStroke + 1; j2 < nazoriSamples.length; j2++) {
             var sj2 = nazoriSamples[j2];
             if (!sj2 || !sj2.pts || !sj2.pts.length) continue;
-            if (nazoriCoverage(sj2, pts, 17) >= 0.55) { merged = true; break; }
+            if (nazoriCoverage(sj2, pts, 17) >= 0.55 && userLen >= s.len + sj2.len * 0.8) { merged = true; break; }
           }
           if (merged && cov >= 0.45) {
             return { kind: "count", msg: "せんが たりないよ。せんは 1ぽんずつ かこう。" };
